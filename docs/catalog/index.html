@@ -6,6 +6,7 @@
   <title>SkiilsToIAs — Engineering Catalog</title>
   <style>
     :root {
+      color-scheme: light;
       --bg: #faf9f6;
       --surface: #ffffff;
       --surface-muted: #f2efe9;
@@ -24,6 +25,7 @@
     }
 
     [data-theme="dark"] {
+      color-scheme: dark;
       --bg: #0e0e10;
       --surface: #161619;
       --surface-muted: #1f1f24;
@@ -362,6 +364,9 @@
       justify-content: center;
       margin-top: 2rem;
     }
+    .load-more-wrap[hidden] {
+      display: none;
+    }
 
     .load-more-btn {
       background: var(--surface);
@@ -404,6 +409,18 @@
       color: var(--text-muted);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
+    }
+
+    @media (max-width: 640px) {
+      .kbd-hint { display: none; }
+      .search-input { padding-right: 1rem; }
+      .categories {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 0.35rem;
+        -webkit-overflow-scrolling: touch;
+      }
+      .cat-btn { flex-shrink: 0; }
     }
   </style>
 </head>
@@ -649,7 +666,7 @@
           const actions = document.createElement("div");
           actions.className = "card-actions";
 
-          const copyLabel = item.type === "skill" ? `$ ${item.install_hint}` : `Copy: ${item.install_hint}`;
+          const copyLabel = item.type === "skill" ? "Copy install" : "Copy path";
           const copyBtn = document.createElement("button");
           copyBtn.type = "button";
           copyBtn.className = "copy-btn";
@@ -747,13 +764,6 @@
         })
         .then(hydrate)
         .catch((err) => showFallback(err.message));
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "/" && document.activeElement !== searchInput && !/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || "")) {
-          e.preventDefault();
-          searchInput.focus();
-        }
-      });
     })();
   </script>
 </body>
