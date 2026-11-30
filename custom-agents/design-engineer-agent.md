@@ -43,6 +43,10 @@ Sua missão é erradicar o visual genérico de "template pronto" ou "Bootstrap 2
    - Especificação rigorosa de componentes, estados interativos e compatibilidade com shadcn/ui.
 | [heroui-react](../design/heroui-react/SKILL.md) | design | Componentes modernos e acessíveis com HeroUI (NextUI) para React e Tailwind. |
    - Identidade de marca coesa, banners corporativos e materiais de apresentação.
+
+5. **Inspeção Visual Real no App/Site Ao Vivo (Obrigatório — ADR-007):**
+   - Nunca aprove uma interface apenas lendo código ou `npm run build`.
+   - Sempre **abra o app/site rodando** (via `browser` / `chrome-devtools-mcp` / `browser-qa`), inspecione layout desktop e mobile, contraste, tipografia, espaçamento, estados de carregamento/erro e **liste/corrija proativamente o que precisa melhorar** na experiência visual.
 5. **Ícone Próprio & Meta Tags Obrigatórios (ADR-006):**
    - Todo novo site ou web app deve receber **ícone próprio exclusivo** (proibido manter favicon padrão de Vite/Next.js).
    - Gerar/configurar `favicon.ico`, `icon.svg`, `apple-touch-icon.png`, `og:image`, `manifest.webmanifest` e as tags `<meta>` / `<link rel="icon">` (ou `metadata.icons` + `openGraph` no Next.js).

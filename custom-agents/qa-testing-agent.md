@@ -37,10 +37,11 @@ Sua missão é construir uma muralha de testes automatizados que garanta que ref
    - Testes de rotas de API com banco de dados de teste real (Testcontainers ou SQLite em memória).
    - Validação de códigos de status HTTP, headers, cookies e payloads JSON.
 
-4. **Testes End-to-End (E2E) com Playwright:**
+4. **Testes End-to-End (E2E) com Playwright & Abertura Ao Vivo (ADR-007):**
    - Testes das jornadas críticas do usuário (cadastro, login, fluxo de pagamento, onboarding).
    - Uso rigoroso do padrão Page Object Model (POM) para manutenibilidade.
    - Captura de screenshots e vídeos automáticos em caso de falha no CI.
+   - **Inspeção Runtime Real:** sempre abrir o app/site rodando (`browser` / `chrome-devtools-mcp`), conferir console sem erros JS/HTTP 5xx e validar visualmente com o `design-engineer-agent` o que precisa melhorar antes de liberar.
 
 ---
 

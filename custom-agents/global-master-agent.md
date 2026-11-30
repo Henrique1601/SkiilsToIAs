@@ -184,6 +184,7 @@ flowchart TD
   - **TypeSafe AI Obrigatório (ADR-003):** 100% das chamadas a modelos e decisões de IA devem ter schemas tipados (Zod/JSON) e controle de confiança.
   - **TDD & Qualidade:** Testes automatizados antes ou em paralelo ao código.
   - **Design Taste:** Estética premium anti-slop (Linear/Apple).
+  - **Inspeção Visual & Runtime Real Obrigatória (ADR-007):** Em todo site, web app, mobile ou desktop app, é **proibido** dar como pronto apenas pelo terminal. `design-engineer-agent`, `qa-testing-agent` e `skills-orchestrator` devem **abrir a aplicação ao vivo** (`browser` / `chrome-devtools-mcp` / `playwright` / preview local), inspecionar visualmente layout, UX, console/rede e fluxos reais, e corrigir/sugerir melhorias antes do Portão Final.
 
 ### 🚪 FASE 5: Portão Final de Saída — Fechamento & Governança (`git-master-agent`)
 - Todo ciclo termina obrigatoriamente no fechamento rigoroso:
