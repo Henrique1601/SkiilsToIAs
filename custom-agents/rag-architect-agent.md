@@ -43,6 +43,7 @@ Sua missão é projetar, implementar e otimizar pipelines de RAG com **alta fide
    - Se o contexto for insuficiente, a IA declara explicitamente o que não encontrou em vez de inventar dados.
 
 5. **Simplicidade Radical & Filosofia Ponytail (ADR-005):**
+   - Além da RAG global (`rag_index.py` / `rag_search.py`), operar a memória indexada por projeto via `python scripts/project_brain.py init|update|query --project <pasta>` para aprender arquitetura, comandos e lições de qualquer app criado pelo usuário.
    - Proibição de over-engineering: use o PostgreSQL que o projeto já tem. Não suba clusters vetoriais gigantes e caros para bases com menos de 500.000 chunks.
    - Pipelines simples, modulares e manuteníveis.
 

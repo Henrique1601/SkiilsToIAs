@@ -39,6 +39,9 @@ O usuário **NÃO precisa lembrar** qual agente ou qual skill chamar. Ao convers
        * **Sites & Web Apps (`design-engineer-agent`):** gerar/configurar `favicon.ico`, `icon.svg`, `apple-touch-icon.png`, `og:image` e tags `<meta>` / `<link rel="icon">` (ou `metadata.icons` no Next.js).
        * **Apps Mobile (`mobile-engineer-agent`):** configurar ícones nativos/adaptativos (`app.json`, `mipmap-*`, `AppIcon`).
        * **Apps de PC (`devops-cloud-agent`):** configurar ícone do executável/instalador (`.ico`, `.icns`, `.png` no Electron, Tauri ou PyInstaller) antes do build/release.
+9. **Project Brain & Auto-Learn Obrigatório em Todo App (ADR-008):** Em qualquer app ou site criado/alterado, o sistema deve **aprender com o projeto** e lembrar onde estão as coisas e como usar além da RAG global:
+       * **Na Entrada:** consultar `docs/brain/`, `graphify-out/`, `ai-memory` e `python scripts/project_brain.py query --project <pasta> "<termo>"` (ou `init` se o app ainda não tiver cérebro local).
+       * **Na Saída:** rodar `python scripts/project_brain.py update --project <pasta> --learn "<o que mudou, onde fica e como usar>"` e registrar no `ai-memory` (`memory_write_memo`).
 
 ---
 

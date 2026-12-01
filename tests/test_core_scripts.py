@@ -21,6 +21,7 @@ import eval_rag
 import graph_enrich
 import job_copilot_log
 import mcp_health
+import project_brain
 import rag_index
 import rag_search
 import skills_mcp
@@ -250,6 +251,25 @@ class TestBootstrapAndSyncAndMcp(unittest.TestCase):
                 content = log_file.read_text(encoding="utf-8")
                 self.assertIn("Full Stack Dev", content)
                 self.assertIn("Enviada", content)
+
+    def test_project_brain_init_update_and_query(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            app_dir = Path(tmp) / "sample-app"
+            (app_dir / "src").mkdir(parents=True)
+            (app_dir / "package.json").write_text(
+                '{"name":"sample","scripts":{"dev":"next dev"},"dependencies":{"next":"16.0.0"}}',
+                encoding="utf-8",
+            )
+            (app_dir / "src" / "page.tsx").write_text("export default function Page() {}", encoding="utf-8")
+
+            res = project_brain.sync_brain(app_dir, learn="Rota principal fica em src/page.tsx", cmd_note="npm run dev")
+            self.assertIn("next", res["stack"])
+            self.assertTrue((app_dir / "docs" / "brain" / "ARCHITECTURE.md").exists())
+            self.assertTrue((app_dir / "docs" / "brain" / "RUNBOOK.md").exists())
+            self.assertTrue((app_dir / "docs" / "brain" / "LEARNINGS.md").exists())
+
+            hits = project_brain.query_brain(app_dir, "page")
+            self.assertGreaterEqual(len(hits), 1)
 
 
 if __name__ == "__main__":
