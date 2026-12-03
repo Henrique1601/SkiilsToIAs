@@ -15,6 +15,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 GEM_AGENTS = Path.home() / ".gemini" / "config" / "agents"
 GEM_SKILLS = Path.home() / ".gemini" / "config" / "skills"
+GEM_RULES = Path.home() / ".gemini" / "config" / "rules"
+GEM_GLOBAL_MD = Path.home() / ".gemini" / "GEMINI.md"
 AGENTS_CUSTOM = Path.home() / ".agents" / "custom-agents"
 GEM_MCP = Path.home() / ".gemini" / "config" / "mcp_config.json"
 
@@ -163,6 +165,14 @@ def main() -> int:
 
     total_skills, updated_skills, skill_errors = sync_skills()
     total_agents, agent_errors = sync_agents()
+    rules_src = REPO / "rules" / "global-ecosystem.md"
+    rules_synced = 0
+    if rules_src.is_file():
+        GEM_RULES.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(rules_src, GEM_RULES / rules_src.name)
+        GEM_GLOBAL_MD.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(rules_src, GEM_GLOBAL_MD)
+        rules_synced = 2
     unrouted = check_agent_routes()
     missing_mcps = check_mcps()
 
@@ -171,6 +181,7 @@ def main() -> int:
 
     print(f"Skills synced: {total_skills} (updated={updated_skills}), skill errors: {skill_errors}")
     print(f"Agents synced: {total_agents}, parity errors: {agent_errors}, unrouted: {unrouted}")
+    print(f"Global rules synced: {rules_synced}")
     print(f"Template MCPs missing/optional in Gemini config ({len(missing_mcps)}): {missing_mcps}")
 
     if skill_errors or agent_errors or unrouted or res_build.returncode != 0 or res_check.returncode != 0:
