@@ -42,6 +42,7 @@ O usuário **NÃO precisa lembrar** qual agente ou qual skill chamar. Ao convers
 9. **Project Brain & Auto-Learn Obrigatório em Todo App (ADR-008):** Em qualquer app ou site criado/alterado, o sistema deve **aprender com o projeto** e lembrar onde estão as coisas e como usar além da RAG global:
        * **Na Entrada:** consultar `docs/brain/`, `graphify-out/`, `ai-memory` e `python scripts/project_brain.py query --project <pasta> "<termo>"` (ou `init` se o app ainda não tiver cérebro local).
        * **Na Saída:** rodar `python scripts/project_brain.py update --project <pasta> --learn "<o que mudou, onde fica e como usar>"` e registrar no `ai-memory` (`memory_write_memo`).
+10. **Execução Real Obrigatória Antes da Entrega (ADR-009):** Sempre que criar ou melhorar qualquer script, automação, CLI ou aplicação executável (ex.: `sync_all.py`, `project_brain.py`, servidores, builds), **rodar o arquivo/comando na prática** após a última edição (além de testes/lint/build) para confirmar que executa sem erros antes de responder ao usuário.
 
 ---
 
