@@ -252,6 +252,11 @@ class TestBootstrapAndSyncAndMcp(unittest.TestCase):
                 self.assertIn("Full Stack Dev", content)
                 self.assertIn("Enviada", content)
 
+                learn_file = job_copilot_log.append_learning("Workday", "Check login state before filling steps")
+                self.assertTrue(learn_file.exists())
+                hits = job_copilot_log.query_job_rag("Workday")
+                self.assertGreaterEqual(len(hits), 1)
+
     def test_project_brain_init_update_and_query(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             app_dir = Path(tmp) / "sample-app"

@@ -100,6 +100,10 @@ Cada vaga processada segue este fluxo auditável:
 ## 🔗 5. CONEXÃO FULL-MESH NA REDE DE AGENTES
 
 * **`skills-orchestrator`:** Hub para skills de carreira (`career/*`) e automação.
+* **RAG Própria & Auto-Aprendizado (`scripts/job_copilot_log.py`):**
+  - Antes de abrir um portal/ATS, consultar `python scripts/job_copilot_log.py rag-query "<plataforma ou empresa>"` para resgatar playbooks e execuções anteriores em `~/.gemini/job-copilot/.cache/job_rag.db`.
+  - Após cada execução, gravar novas lições/armadilhas de plataforma com `python scripts/job_copilot_log.py learn --platform "<ATS>" --note "<aprendizado>"` e salvar novas respostas recorrentes em `ats_defaults` do `master-profile.json` (sem nunca armazenar CPF ou burlar CAPTCHAs).
+* **`data-analytics-agent`:** Cruza logs JSONL e status do Notion para medir taxa de conversão por Track, Plataforma e Região.
 * **Pós-Candidatura (`interview-prep-generator`):** quando uma vaga no Notion avançar para `Entrevista`, lê as tecnologias e o resumo salvos e gera roteiro técnico + perguntas STAR baseadas nos projetos reais.
 * **`memory-architect-agent`:** Mantém histórico anti-duplicação e evolução do perfil mestre.
 * **`planning-master-agent`:** Define metas diárias, filtros e regras de triagem.
