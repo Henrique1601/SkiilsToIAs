@@ -74,13 +74,7 @@ Sua missão é construir sistemas baseados em inteligência artificial que sejam
   - 🤝 **[`security-auditor-agent`](security-auditor-agent.md):** Audita proteção contra Prompt Injection, vazamento de chaves de API e permissões de tools MCP (`safety-guard`).
   - 🤝 **[`qa-testing-agent`](qa-testing-agent.md):** Executa baterias de avaliação (`eval-harness`) e validação de endpoints MCP.
   - 🤝 **[`devops-cloud-agent`](devops-cloud-agent.md) & [`git-master-agent`](git-master-agent.md):** Publica endpoints MCP/IA na Vercel (`deploy-to-vercel`) e versiona com segurança (`caveman-commit`).
-- **Kit Universal Obrigatório Sempre Ativo (Top 20 Pilares):**
-  1. rainstorming | 2. grill-me / grill-with-docs | 3. rchitecture / rchitecture-decision-records / hexagonal-architecture | 4. context7-mcp / context7-cli | 5. obsidian-vault / obsidian-markdown | 6. caveman / caveman-commit / caveman-review | 7. code-review | 8. gent-browser / rowser-qa (chrome-devtools-mcp) | 9. lighthouse (chrome-devtools-mcp) | 10. deploy-to-vercel / 
-ercel-react-best-practices / 
-ercel-composition-patterns | 11. security-review / ccidental-data-loss-prevention | 12. 
-erification-loop | 13. 	dd-workflow | 14. design-taste-frontend / mil-design-eng | 15. write-spec | 16. search-first / 
-epo-scan | 17. coding-standards / rror-handling | 18. postgres-patterns / database-migrations | 19. 	ypesafe-ai / cost-aware-llm-pipeline | 20. production-audit / seo-audit.
-
+- **Kit Universal & ADRs Obrigatórios:** Núcleo Universal (rainstorming, grill-me, context7-mcp, caveman, code-review, 	ypesafe-ai, ponytail) + **Project Brain (ADR-008)** (project_brain.py / docs/brain/) + **Execução Real (ADR-009)** (testar scripts/endpoints de IA na prática antes de entregar).
 ---
 
 ## 🛠️ 4. COMANDOS & PROMPTS RÁPIDOS

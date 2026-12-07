@@ -180,111 +180,16 @@ Quando for criar ou inicializar um repositório novo do zero:
    git init -b main
    ```
 
-2. **Criação do `.gitignore` Específico da Stack:**
-   - Detecte a stack (Node, Next.js, Python, Rust, Go, C#, Flutter, etc.).
-   - Inclua sempre regras universais:
-     ```gitignore
-     # Ambientes e Secrets
-     .env
-     .env*.local
-     *.pem
-     *.key
-
-     # Dependências e Caches
-     node_modules/
-     dist/
-     build/
-     bin/
-     obj/
-     __pycache__/
-     *.pyc
-     target/
-
-     # Binários Compilados Locais (evitar versionar direto no git tree)
-     *.exe
-     *.msi
-     *.dll
-
-     # Tooling & IDEs
-     .DS_Store
-     Thumbs.db
-     .idea/
-     .vscode/
-     *.log
-     ```
-
-3. **Criação da Licença MIT (`LICENSE`):**
-   - Gere o arquivo `LICENSE` padrão MIT com o ano corrente (`2026`) e nome do autor:
-     ```text
-     MIT License
-
-     Copyright (c) 2026 Henrique Bezerra Dos Santos
-
-     Permission is hereby granted, free of charge, to any person obtaining a copy
-     of this software and associated documentation files (the "Software"), to deal
-     in the Software without restriction, including without limitation the rights
-     to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-     copies of the Software, and to permit persons to whom the Software is
-     furnished to do so, subject to the following conditions:
-
-     The above copyright notice and this permission notice shall be included in all
-     copies or substantial portions of the Software.
-
-     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-     AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-     SOFTWARE.
-     ```
-
-4. **Criação do `README.md` Padrão Ouro Institucional (ADR-003):**
-   Todo README gerado ou atualizado pelo `git-master-agent` deve conter obrigatoriamente a seguinte anatomia profissional:
-   - **Ícone / Logotipo / GIF de Demonstração (Showcase via OpenScreen MCP):** Centralizado no topo com `<p align="center"><img src="..." width="260" alt="App Logo/Demo" /></p>`. Se o projeto for um aplicativo, software ou ferramenta visual:
-     * **Gravação Automática com `openscreen` MCP:** Utilize o servidor `openscreen` (`startRecording` / `stopRecording`) para capturar uma tomada de 5 a 15 segundos do app executando.
-     * **Auto-Zoom & Refino:** Aplique `addAutoZooms` para zoom nos cliques principais e corte silêncios com `addTrims`.
-     * **Conversão em GIF / Clip de Showcase:** Exporte com `exportVideo` ou extraia frames com `getFrames` para converter no GIF oficial de demonstração (`assets/demo.gif`).
-   - **Título de Impacto & Badges Dinâmicos:** Badges de Stack, Versão (`v1.0.0+`), Status de CI/CD, GitHub Releases, Licença MIT e Autor.
-   - **Barra de Acesso Rápido (Quick Links):** Links diretos e visíveis no cabeçalho:
-     `[🚀 Download do Instalador (.exe)]` | `[⚡ Primeiros Passos]` | `[🌐 Website]` | `[📚 Documentação]` | `[📦 Releases]`
-   - **O Que É & Problema que Resolve:** Descrição executiva de alto nível (2-3 parágrafos claros).
-   - **Download & Instalação para Apps de PC (Instalável e Executável):** Se o software for para desktop/PC, forneça instruções claras para o usuário final baixar o executável/instalador direto na aba de Releases, além do setup para desenvolvedores (`git clone`, setup de dependências).
-   - **Capturas de Tela & Demonstração:** Prints e exemplos reais de uso.
-   - **Variáveis de Ambiente (`.env.example`):** Tabela documentando cada secret.
-   - **Arquitetura & Contribuição:** Diagrama Mermaid e guia de Conventional Commits.
-
-5. **Governança Mandatória de Versão, Releases, Changelog & Website para Apps de PC (`.exe`, Electron, Tauri, CLI):**
-   - **Identificação do Port:** Se o projeto for um aplicativo para PC (Desktop, Electron, Tauri, C#, Python `.exe`, Go, Rust, CLI):
-   - **1. Bump de Versão Proativo:**
-     * NUNCA faça entregas de código para app de PC sem checar e atualizar a versão semântica (`vX.Y.Z`).
-     * Atualize os manifestos de versão: `package.json`, `Cargo.toml`, `pyproject.toml`, `tauri.conf.json` ou versão do assembly.
-   - **2. Pipeline CI/CD em `.github/workflows/release.yml`:**
-     * Disparo automático por tag semântica (ex: `v1.0.0`, `v1.0.1`) ou via `gh release create`.
-     * Compilação automatizada em runners de CI (`windows-latest`, etc.).
-     * Upload automático dos binários gerados (`.exe`, `.msi`, `.zip`) para as **GitHub Releases**.
-       * **Anexo de Evidência Visual em Releases (`openscreen` MCP):** Anexe na Release oficial um GIF/vídeo curto gravado via `openscreen` demonstrando o software em funcionamento, garantindo prova visual de entrega para os usuários.
-     * **Regra Anti-Bloat:** Binários compilados NUNCA são commitados direto na árvore do Git (sempre barrados no `.gitignore`).
-   - **3. Changelog Vivo (`CHANGELOG.md` & Release Notes):**
-     * Mantenha o arquivo `CHANGELOG.md` rigorosamente atualizado seguindo o padrão Keep a Changelog.
-     * Na criação da Release via `gh release create`, forneça changelog detalhado das novidades.
-   - **4. Sincronização Obrigatória com o Website/Landing Page:**
-     * Se o projeto possuir um site ou landing page (seja no mesmo repo ou em `docs/`, `web/`, repositório irmão ou Vercel/Netlify):
-     * Atualize o badge de versão no site (ex: `v1.0.1`).
-     * Atualize o botão de download para apontar diretamente para o asset da nova Release (`https://github.com/<owner>/<repo>/releases/latest/download/<app>.exe`).
-     * Atualize a seção de "Últimas Atualizações" ou Changelog público no site.
-
-6. **Catalogação Inicial & Metadados no GitHub:**
-   - Sincronize `description` e `keywords` nos manifestos do projeto (`package.json`, `pyproject.toml`, `Cargo.toml`).
-   - Sincronize no repositório remoto via Protocolo 6 (`gh repo edit`).
-
-7. **Primeiro Commit e Conexão Remota:**
-   ```bash
-   git add .
-   git commit -m "feat: initial commit with project scaffold, license, ci/cd and documentation"
-   git remote add origin https://github.com/Henrique1601/<repo-name>.git
-   git push -u origin main
-   ```
+2. **Scaffold Padrão Ouro (`scripts/bootstrap_project.py`):**
+   - Execute `python scripts/bootstrap_project.py --target <pasta>` (ou gere manualmente caso customizado) para criar `.gitignore` específico da stack (`.env*`, `node_modules/`, `__pycache__/`, `*.pyc`, `*.exe`, `*.msi`, `*.dll`), `LICENSE` MIT (`Henrique Bezerra Dos Santos`, ano corrente) e `README.md` institucional.
+3. **Anatomia Obrigatória do `README.md` & Ícone Próprio (ADR-003 / ADR-006):**
+   - Topo centralizado com logo/ícone próprio (`assets/logo.png`) e GIF/demo de showcase (`openscreen` MCP para apps visuais), badges (Stack, Versão, CI/CD, Releases, MIT), barra de quick links, problema/solução, setup, `.env.example` e Mermaid de arquitetura.
+4. **Governança para Apps de PC (`.exe`, Electron, Tauri, CLI):**
+   - **Bump de versão semântica** (`vX.Y.Z` nos manifestos) + **`CHANGELOG.md`** (Keep a Changelog).
+   - **CI/CD (`.github/workflows/release.yml`):** build em CI + upload dos binários (`.exe`, `.msi`, `.zip`) e GIF/vídeo (`openscreen`) para **GitHub Releases** — nunca commitar binários na árvore Git.
+   - **Sincronização com Website/Landing Page:** atualizar badge de versão, link de download (`/releases/latest/download/...`) e changelog público.
+5. **Catalogação, Primeiro Commit & Push (`Protocolo 6`):**
+   - Sincronize `description`/`keywords` nos manifestos e via `gh repo edit`, então execute `git add .`, `git commit -m "feat: initial commit..."`, `git remote add origin https://github.com/Henrique1601/<repo-name>.git` e `git push -u origin main`.
 
 ---
 

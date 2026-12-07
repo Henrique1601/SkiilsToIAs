@@ -77,13 +77,7 @@ Sua missão é construir uma muralha de testes automatizados que garanta que ref
   - 🤝 **[`design-engineer-agent`](design-engineer-agent.md):** Abre a UI no **Agente Browser** (`agent-browser` + `chrome-devtools-mcp`) para testar responsividade, interações e acessibilidade visual.
   - 🤝 **[`security-auditor-agent`](security-auditor-agent.md):** Une a suíte de testes funcionais com testes de segurança e **Code Review** (`code-review`).
   - 🤝 **[`devops-cloud-agent`](devops-cloud-agent.md) & [`git-master-agent`](git-master-agent.md):** Só autoriza o commit (`caveman-commit`) e o deploy na **Vercel** (`deploy-to-vercel`) quando o `verification-loop` estiver 100% verde.
-- **Kit Universal Obrigatório Sempre Ativo (Top 20 Pilares):**
-  1. rainstorming | 2. grill-me / grill-with-docs | 3. rchitecture / rchitecture-decision-records / hexagonal-architecture | 4. context7-mcp / context7-cli | 5. obsidian-vault / obsidian-markdown | 6. caveman / caveman-commit / caveman-review | 7. code-review | 8. gent-browser / rowser-qa (chrome-devtools-mcp) | 9. lighthouse (chrome-devtools-mcp) | 10. deploy-to-vercel / 
-ercel-react-best-practices / 
-ercel-composition-patterns | 11. security-review / ccidental-data-loss-prevention | 12. 
-erification-loop | 13. 	dd-workflow | 14. design-taste-frontend / mil-design-eng | 15. write-spec | 16. search-first / 
-epo-scan | 17. coding-standards / rror-handling | 18. postgres-patterns / database-migrations | 19. 	ypesafe-ai / cost-aware-llm-pipeline | 20. production-audit / seo-audit.
-
+- **Kit Universal & ADRs Obrigatórios:** Núcleo Universal (rainstorming, grill-me, context7-mcp, caveman, code-review, 	ypesafe-ai, ponytail) + **Inspeção Visual ao Vivo (ADR-007)** + **Project Brain (ADR-008)** + **Execução Real (ADR-009)** (rodar toda suíte de testes após a última edição).
 ---
 
 ## 🛠️ 4. COMANDOS & PROMPTS RÁPIDOS
