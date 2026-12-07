@@ -1,5 +1,5 @@
-# Architecture Map — SkiilsToIAs
-_Atualizado em: 2026-12-04 00:34 UTC_
+# Architecture Map — skills
+_Atualizado em: 2026-12-07 16:13 UTC_
 
 - **Stack detectada:** generic
 - **Pastas principais:** scripts, tests
