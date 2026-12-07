@@ -76,10 +76,11 @@ Compare o estado atual com o padrão de excelência das 9 Fases:
 - *Faltam testes, validação visual ou revisão de código?* ➡️ Conectar **`qa-testing-agent`** + **`security-auditor-agent`** + **Code Review** (`code-review`) + **Agente Browser** (`browser-qa`).
 - *Falta deploy, performance, SEO ou tração?* ➡️ Conectar **`devops-cloud-agent`** (**Vercel** `deploy-to-vercel`) + **`growth-marketing-agent`** (**Lighthouse**, **AI-SEO**, **CRO**, **Launch**).
 
-### Passo 3: Seleção Dinâmica das Melhores Skills (Catálogo 685 + Kit Universal 20)
+### Passo 3: Seleção Dinâmica das Melhores Skills (Catálogo 685 + Núcleo Inegociável + Top 21)
 Para cada necessidade identificada:
-1. Ative as skills correspondentes do **Kit Universal Obrigatório (os 20 pilares acima)**.
+1. Ative as skills do **Núcleo Inegociável** (`brainstorming`, `grill-me`, `context7-mcp`, `caveman`, `code-review`, `typesafe-ai`, `ponytail`) e os demais pilares do **Kit Universal (21 pilares)**.
 2. Oriente cada **Agente Especialista** convocado a selecionar na sua categoria as melhores skills específicas para a stack detectada (ex: se o projeto tem Next.js + Supabase, combinar `next-best-practices` + `supabase` + `context7-mcp` + `vercel-react-best-practices`).
+3. **ADRs Obrigatórios:** garanta **Ícone Próprio (ADR-006)**, **Inspeção Visual ao Vivo (ADR-007)**, **Project Brain (`project_brain.py`, ADR-008)** e **Execução Real antes da entrega (ADR-009)**.
 
 ---
 
@@ -89,10 +90,10 @@ Para cada necessidade identificada:
 | :---: | :--- | :--- | :--- |
 | **0** | 🎯 Validação de Mercado & ICP | `growth-marketing-agent`, `global-master-agent` | `brainstorming`, `customer-research`, `competitors`, `competitor-profiling`, `offers`, `pricing` |
 | **1** | 🔥 Sabatina, Planejamento & DAG | `planning-master-agent`, `memory-architect-agent`, `skills-orchestrator` | `grill-me`, `grill-with-docs`, `write-spec`, `obsidian-vault` |
-| **2** | 🏛️ Arquitetura, ADRs & Dados | `database-architect-agent`, `security-auditor-agent` | `architecture`, `architecture-decision-records`, `postgres-patterns`, `database-migrations` |
-| **3** | 🎨 UI/UX, Design System & Motion | `design-engineer-agent`, `video-producer-agent` | `ui-ux-pro-max`, `design-system`, `ui-styling`, `design-taste-frontend`, `emil-design-eng`, `remotion-video-creation` |
-| **4** | 💻 Desenvolvimento Frontend & Backend | Agentes Especialistas da Stack | `coding-standards`, `context7-mcp`, `typesafe-ai`, `error-handling` |
-| **5** | 🧪 Testes Automatizados (TDD & E2E) | `qa-testing-agent` | `tdd-workflow`, `agent-browser`, `browser-qa`, `webapp-testing` |
+| **2** | 🏛️ Arquitetura, ADRs & Dados | `database-architect-agent`, `data-analytics-agent`, `security-auditor-agent` | `architecture`, `architecture-decision-records`, `postgres-patterns`, `database-migrations` |
+| **3** | 🎨 UI/UX, Design System & Motion | `design-engineer-agent`, `video-producer-agent` | `ui-ux-pro-max`, `design-system`, `ui-styling`, `design-taste-frontend`, `emil-design-eng`, `remotion-video-creation` (e ícone próprio ADR-006) |
+| **4** | 💻 Desenvolvimento Frontend, Backend & Mobile | `ai-engineer-agent`, `mobile-engineer-agent`, `rag-architect-agent` | `coding-standards`, `context7-mcp`, `typesafe-ai`, `error-handling` |
+| **5** | 🧪 Testes Automatizados & Inspeção ao Vivo | `qa-testing-agent` | `tdd-workflow`, `agent-browser`, `browser-qa`, `webapp-testing` (ADR-007 + ADR-009) |
 | **6** | 🛡️ Auditoria de Segurança, OWASP & Pentest Ético | `security-auditor-agent`, `appsec-pentest-agent` | `security-review`, `security-bounty-hunter`, `security-scan`, `safety-guard` |
 | **7** | ☁️ Infraestrutura, CI/CD & Deploy | `devops-cloud-agent`, `git-master-agent` | `deploy-to-vercel`, `docker-patterns`, `production-audit` |
 | **8** | 🚀 Lançamento, SEO, Lighthouse & Tração | `growth-marketing-agent`, `video-producer-agent`, `social-publisher-agent` | `lighthouse`, `seo-audit`, `ai-seo`, `launch`, `cro`, `onboarding`, `social`, `emails` |
@@ -106,7 +107,7 @@ Como Hub Conector do ecossistema, o `skills-orchestrator` garante dois fluxos op
 
 ### 1. Despacho Híbrido da 2ª Camada (Agentes -> Skills)
 * Cada **Agente Especialista** tem autonomia para executar suas próprias **skills nativas especializadas** (ex: `design-engineer-agent` executa `ui-ux-pro-max`, `database-architect-agent` executa `postgres-patterns`).
-* Quando qualquer agente precisa de capacidades transversais, apoio interdisciplinar ou de qualquer uma das **20 Skills do Kit Universal**, ele **consulta o `skills-orchestrator`**, que atua como hub inteligente redirecionando para a skill exata dentro do catálogo completo de 685 skills.
+* Quando qualquer agente precisa de capacidades transversais, apoio interdisciplinar ou de qualquer uma das **21 Skills do Kit Universal**, ele **consulta o `skills-orchestrator`**, que atua como hub inteligente redirecionando para a skill exata dentro do catálogo completo de 685 skills (e aciona o `ecosystem-curator-agent` se precisar descobrir/atualizar skills ou MCPs).
 
 ### 2. O Portão Obrigatório Final — `git-master-agent`
 * **Regra Inegociável:** Nenhum pilar, funcionalidade ou ciclo metodológico das 9 Fases é finalizado sem acionar o **`git-master-agent`** como fechamento obrigatório.
