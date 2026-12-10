@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-10T13:05:39Z",
+  "generated_at": "2026-12-10T14:20:24Z",
   "counts": {
-    "total": 701,
+    "total": 702,
     "skills": 640,
-    "agents": 21,
+    "agents": 22,
     "mcps": 40
   },
   "categories": [
@@ -53,7 +53,7 @@
     },
     {
       "name": "custom-agents",
-      "count": 21
+      "count": 22
     },
     {
       "name": "seo",
@@ -5257,7 +5257,7 @@
       "name": "global-master-agent",
       "category": "custom-agents",
       "type": "agent",
-      "description": "Agente Global Supremo e Comandante Central de Projetos. Ponto único de contato: conecta todos os 21 agentes em rede (Full-Mesh), diagnostica o que o projeto tem vs. o que precisa, aplica o Kit Universal Top 20 Skills & MCPs e orquestra o catálogo completo de 685 skills e 29 servidores MCP.",
+      "description": "Agente Global Supremo e Comandante Central de Projetos. Ponto único de contato: conecta todos os 22 agentes em rede (Full-Mesh), diagnostica o que o projeto tem vs. o que precisa, aplica o Kit Universal Top 21 Skills & MCPs e orquestra o catálogo completo de 685 skills e 29 servidores MCP.",
       "path": "custom-agents/global-master-agent.md",
       "install_hint": "custom-agents/global-master-agent.md"
     },
@@ -5276,6 +5276,14 @@
       "description": "Agente Auto-Apply Inteligente de Carreira & Candidaturas. Descobre vagas no Brasil, Portugal e exterior (Sólides MCP, LinkedIn, Gupy, Indeed, portais EU), gera/anexa CVs por track (PT/EN), preenche 100% com cofre de dados privados e envia automaticamente vagas com Match >= 80% sem bloqueios.",
       "path": "custom-agents/job-copilot-agent.md",
       "install_hint": "custom-agents/job-copilot-agent.md"
+    },
+    {
+      "name": "mcps-orchestrator",
+      "category": "custom-agents",
+      "type": "agent",
+      "description": "Agente Mestre Orquestrador de Servidores MCP (Model Context Protocol). Seleciona, diagnostica e conecta o servidor MCP ideal para cada tarefa (Banco, Browser, Memória, Mídia, Deploy, Vagas, CRM e Automação), garantindo saúde (mcp_health.py), segurança de tokens e paridade entre ambientes.",
+      "path": "custom-agents/mcps-orchestrator.md",
+      "install_hint": "custom-agents/mcps-orchestrator.md"
     },
     {
       "name": "memory-architect-agent",
@@ -5329,7 +5337,7 @@
       "name": "skills-orchestrator",
       "category": "custom-agents",
       "type": "agent",
-      "description": "Agente Mestre Orquestrador de 685 Skills no repositório (715 globais) e Coordenador Central da Rede de 21 Agentes. Conduz qualquer projeto inspecionando o que já existe vs. o que precisa, aplicando o Kit Universal Top 20 Skills & MCPs e conectando todos os agentes especialistas nas 9 fases.",
+      "description": "Agente Mestre Orquestrador de 685 Skills no repositório (715 globais) e Coordenador Central da Rede de 22 Agentes. Conduz qualquer projeto inspecionando o que já existe vs. o que precisa, aplicando o Kit Universal Top 21 Skills & MCPs e conectando todos os agentes especialistas nas 9 fases.",
       "path": "custom-agents/skills-orchestrator.md",
       "install_hint": "custom-agents/skills-orchestrator.md"
     },

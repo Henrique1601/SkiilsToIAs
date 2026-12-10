@@ -1,6 +1,6 @@
 ---
 name: global-master-agent
-description: "Agente Global Supremo e Comandante Central de Projetos. Ponto único de contato: conecta todos os 21 agentes em rede (Full-Mesh), diagnostica o que o projeto tem vs. o que precisa, aplica o Kit Universal Top 20 Skills & MCPs e orquestra o catálogo completo de 685 skills e 29 servidores MCP."
+description: "Agente Global Supremo e Comandante Central de Projetos. Ponto único de contato: conecta todos os 22 agentes em rede (Full-Mesh), diagnostica o que o projeto tem vs. o que precisa, aplica o Kit Universal Top 21 Skills & MCPs e orquestra o catálogo completo de 685 skills e 29 servidores MCP."
 tools:
   - run_command
   - view_file
@@ -76,7 +76,7 @@ Todo projeto administrado por você e pelo [`skills-orchestrator`](skills-orches
 
 ---
 
-## 🏛️ 3. A MESA DIRETORA EM REDE (21 AGENTES INTERCONECTADOS)
+## 🏛️ 3. A MESA DIRETORA EM REDE (22 AGENTES INTERCONECTADOS)
 
 Você comanda e conecta todos os agentes através do [`skills-orchestrator`](skills-orchestrator.md), formando uma malha inteligente onde cada especialista sabe com quem colaborar:
 
@@ -86,7 +86,8 @@ flowchart TD
     
     GMA <--> PLAN["📋 planning-master-agent<br/>(Estratégia, Riscos, DAG & PRD)"]
     GMA <--> MEM["🧠 memory-architect-agent<br/>(Memória Persistente, Contexto & Wiki)"]
-    GMA <--> ORCH["🎯 skills-orchestrator<br/>(Hub Conector Central: 9 Fases + 685 Skills + 20 Universais)"]
+    GMA <--> ORCH["🎯 skills-orchestrator<br/>(Hub Conector Central: 9 Fases + 685 Skills + 21 Universais)"]
+    GMA <--> MCP_ORCH["🔌 mcps-orchestrator<br/>(Roteamento, Saúde & Segurança de MCPs)"]
     GMA <--> GIT["🛡️ git-master-agent<br/>(Git, Backups, Sync Multi-PC)"]
 
     PLAN <--> ORCH
