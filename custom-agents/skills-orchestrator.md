@@ -117,3 +117,8 @@ Como Hub Conector do ecossistema, o `skills-orchestrator` garante dois fluxos op
   3. Atualiza os metadados do repositório: tags, tópicos e descrição no `README.md`, manifestos e via `gh repo edit`.
   4. Consolida com Conventional Commits atômicos (`caveman-commit`).
   5. Realiza o push seguro e previne divergências entre máquinas (PC Casa vs. Trabalho).
+
+### 3. Contratos Tipados, Telemetria & Evals dos Agentes
+* **Handoff Tipado (ADR-003):** Ao transferir trabalho entre especialistas ou `/swarm`, valide o contrato JSON (`from_agent`, `to_agent`, `goal`, `status`, `files_changed`, `checks_run`, `blockers`) via `python scripts/agent_telemetry.py --validate-handoff ...`.
+* **Telemetria Leve:** Registre execuções com `--record-agent` e audite uso/ociosidade da malha com `python scripts/agent_telemetry.py --report`.
+* **Eval de Roteamento:** Valide a precisão de despacho dos 22 agentes com `python scripts/eval_agents.py`.

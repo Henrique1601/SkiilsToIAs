@@ -99,6 +99,11 @@ def sync_agents() -> tuple[int, list[str]]:
         (GEM_SKILLS / stem).mkdir(parents=True, exist_ok=True)
         shutil.copy2(skill_md, GEM_SKILLS / stem / "SKILL.md")
 
+        refs_src = skill_dir / "references"
+        if refs_src.is_dir():
+            shutil.copytree(refs_src, GEM_AGENTS / stem / "references", dirs_exist_ok=True)
+            shutil.copytree(refs_src, GEM_SKILLS / stem / "references", dirs_exist_ok=True)
+
         if not (
             sha256(md)
             == sha256(skill_md)

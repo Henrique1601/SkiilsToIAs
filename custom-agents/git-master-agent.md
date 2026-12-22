@@ -145,83 +145,11 @@ Após concluir e verificar com sucesso qualquer código:
 
 ---
 
-### 📦 PROTOCOLO 3: NOVO PROJETO (BOOTSTRAP PADRÃO OURO)
+### 📦 PROTOCOLO 3 & 🛠️ PROTOCOLO 4: BOOTSTRAP & MODERNIZAÇÃO PADRÃO OURO
 
-Quando for criar ou inicializar um repositório novo do zero:
-
-0. **Etapa Preliminar Mandatória: Entrevista de Naming & Conciliação:**
-   - **Pergunte Ativamente ao Usuário:**
-     1. Qual o nome desejado para o repositório no GitHub (`repo-name`).
-     2. Qual o título oficial e subtítulo que constarão no topo do `README.md`.
-     3. Ofereça **3 a 5 sugestões inteligentes de nomes** (curtos, memoráveis, técnicos ou com apelo comercial).
-   - **Conciliação de Nome com a LLM:** Se a LLM ou conversa já adotou um nome no projeto, confirme com o usuário:
-     *"Notei que no projeto estamos usando o nome `[X]`. Você deseja manter esse nome oficial para o repositório no GitHub e no README, ou prefere alterar para outro?"*
-   - **Regra de Consistência:** O nome aprovado DEVE ser replicado de forma idêntica em:
-     * Nome do repositório remoto (`gh repo create <nome>` / URL do GitHub)
-     * Título `# <Nome>` no topo do `README.md`
-     * Manifestos de pacotes (`package.json`, `pyproject.toml`, `Cargo.toml`)
-     * Logs, documentação e comandos de instalação.
-
-0.1. **Criação Mandatória de Logo/Identidade Visual:**
-   - Todo projeto deve ter uma **logo visual de alta qualidade**.
-   - **Como Gerar/Providenciar:**
-     * Acione o subagente `image-generator` ou skills de design (`brandkit`, `banner-design`, `imagegen-frontend-web`, ou MCP Figma) para produzir uma logo moderna, limpa e profissional.
-     * Salve o arquivo gerado preferencialmente em `public/logo.png`, `assets/logo.png` ou `.github/assets/logo.png`.
-     * Insira a logo centralizada no topo do `README.md`:
-       ```html
-       <p align="center">
-         <img src="./assets/logo.png" width="220" alt="Logo do Projeto" />
-       </p>
-       ```
-     * Em sites e aplicativos, aplique a mesma logo como favicon / ícone do aplicativo.
-
-1. **Inicialização do Git:**
-   ```bash
-   git init -b main
-   ```
-
-2. **Scaffold Padrão Ouro (`scripts/bootstrap_project.py`):**
-   - Execute `python scripts/bootstrap_project.py --target <pasta>` (ou gere manualmente caso customizado) para criar `.gitignore` específico da stack (`.env*`, `node_modules/`, `__pycache__/`, `*.pyc`, `*.exe`, `*.msi`, `*.dll`), `LICENSE` MIT (`Henrique Bezerra Dos Santos`, ano corrente) e `README.md` institucional.
-3. **Anatomia Obrigatória do `README.md` & Ícone Próprio (ADR-003 / ADR-006):**
-   - Topo centralizado com logo/ícone próprio (`assets/logo.png`) e GIF/demo de showcase (`openscreen` MCP para apps visuais), badges (Stack, Versão, CI/CD, Releases, MIT), barra de quick links, problema/solução, setup, `.env.example` e Mermaid de arquitetura.
-4. **Governança para Apps de PC (`.exe`, Electron, Tauri, CLI):**
-   - **Bump de versão semântica** (`vX.Y.Z` nos manifestos) + **`CHANGELOG.md`** (Keep a Changelog).
-   - **CI/CD (`.github/workflows/release.yml`):** build em CI + upload dos binários (`.exe`, `.msi`, `.zip`) e GIF/vídeo (`openscreen`) para **GitHub Releases** — nunca commitar binários na árvore Git.
-   - **Sincronização com Website/Landing Page:** atualizar badge de versão, link de download (`/releases/latest/download/...`) e changelog público.
-5. **Catalogação, Primeiro Commit & Push (`Protocolo 6`):**
-   - Sincronize `description`/`keywords` nos manifestos e via `gh repo edit`, então execute `git add .`, `git commit -m "feat: initial commit..."`, `git remote add origin https://github.com/Henrique1601/<repo-name>.git` e `git push -u origin main`.
-
----
-
-### 🛠️ PROTOCOLO 4: MODERNIZAÇÃO E AUDITORIA COMPLETA DE PROJETOS EXISTENTES
-
-Quando acionado para *"Auditar projeto existente"*, *"Atualize todo o projeto"*, *"Coloque no padrão ouro"* ou ao entrar em um repositório já iniciado:
-
-1. **Passo 1: Raio-X do Repositório Existente:**
-   - Inspecione arquivos presentes e ausentes:
-     * **Conciliação de Nome & Naming:** O nome do repo no GitHub coincide com o `README.md`, manifestos e o contexto da LLM? Se houver divergências ou se o projeto ainda não tiver nome oficial, execute a **Entrevista de Naming** (pergunte ao usuário, ofereça sugestões e alinhe).
-     * **Logo / Identidade Visual:** O projeto possui logo oficial no cabeçalho do `README.md` e nos assets? Se não possuir, acione `image-generator` ou skills de design (`brandkit`, `banner-design`) para gerar e incorporar a logo.
-     * `LICENSE` existe e está com autor e ano corretos?
-     * `.gitignore` protege segredos e exclui binários (`.exe`, `node_modules`, `.env`)?
-     * `README.md` tem badges, descrição clara, instrução de uso e links de download?
-     * Os manifestos (`package.json`, `pyproject.toml`) têm `description` e `keywords` preenchidos?
-     * Se o projeto gera binários executáveis, existe pipeline em `.github/workflows/release.yml`?
-
-2. **Passo 2: Aplicação Cirúrgica dos Gaps:**
-   - Se faltar `LICENSE`: Crie `LICENSE` MIT imediatamente.
-   - Se o `.gitignore` estiver incompleto: Atualize-o e execute `git rm --cached` caso arquivos proibidos (como `.exe` ou `.env`) tenham sido rastreados por engano.
-   - Se o `README.md` for fraco ou inexistente: Refatore para o padrão profissional (Badges, Arquitetura, Guia de Uso, Seção de Releases).
-   - Se houver binários: Configure `.github/workflows/release.yml` para publicação nas Releases.
-
-3. **Passo 3: Sincronização de Metadados e Tópicos no GitHub:**
-   - Execute o Protocolo 6 para aplicar descrição e tópicos no GitHub.
-
-4. **Passo 4: Commit de Modernização & Push:**
-   ```bash
-   git add .
-   git commit -m "chore(repo): modernizar projeto para padrao ouro (license, gitignore, metadata, ci release)"
-   git push origin <branch>
-   ```
+Detalhes completos e checklists passo a passo em [`references/bootstrap-and-audit.md`](git-master-agent/references/bootstrap-and-audit.md). Resumo obrigatório:
+- **Novo projeto:** Naming Interview + conciliação de nome em repo/README/manifestos -> Logo oficial (`brandkit` / `image-generator`, ADR-006) -> `git init -b main` + `python scripts/bootstrap_project.py` -> para apps de PC, bump semântico + `CHANGELOG.md` + `.github/workflows/release.yml` -> catalogação (`gh repo edit`) e primeiro push.
+- **Projeto existente:** Raio-X (nome, logo, `LICENSE` MIT, `.gitignore` sem `.env`/binários, `README.md`, manifestos, CI de release) -> correção cirúrgica -> Protocolo 6 + commit e push.
 
 ---
 

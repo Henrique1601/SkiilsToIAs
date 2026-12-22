@@ -14,9 +14,11 @@ SCRIPTS_DIR = REPO_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import agent_telemetry
 import audit_repo
 import build_catalog
 import concat_mcp
+import eval_agents
 import eval_rag
 import graph_enrich
 import job_copilot_log
@@ -275,6 +277,41 @@ class TestBootstrapAndSyncAndMcp(unittest.TestCase):
 
             hits = project_brain.query_brain(app_dir, "page")
             self.assertGreaterEqual(len(hits), 1)
+
+    def test_skills_read_skill_and_traversal_guard(self) -> None:
+        res = skills_mcp.execute_tool("skills_read_skill", {"path": "brainstorming", "max_chars": 800})
+        self.assertEqual(res["path"], "development/brainstorming/SKILL.md")
+        self.assertIn("Brainstorming", res["content"])
+        with self.assertRaises(ValueError):
+            skills_mcp.read_skill("../outside.md")
+
+    def test_agent_telemetry_handoff_and_report(self) -> None:
+        norm = agent_telemetry.validate_handoff(
+            {
+                "from_agent": "planning-master-agent",
+                "to_agent": "qa-testing-agent",
+                "goal": "Run E2E suite",
+                "status": "done",
+                "files_changed": ["src/app.py"],
+                "checks_run": ["pytest"],
+            }
+        )
+        self.assertEqual(norm["status"], "done")
+        with self.assertRaises(ValueError):
+            agent_telemetry.validate_handoff({"from_agent": "a", "to_agent": "b", "goal": "x", "status": "invalid"})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            log_path = Path(tmp) / "telemetry.jsonl"
+            agent_telemetry.record_event("qa-testing-agent", "run_tests", "ok", 42.5, log_path)
+            agent_telemetry.record_event("git-master-agent", "push", "ok", 15.0, log_path)
+            summary = agent_telemetry.summarize_telemetry(log_path)
+            self.assertEqual(summary["total_events"], 2)
+            self.assertEqual(summary["by_agent"]["qa-testing-agent"], 1)
+
+    def test_eval_agents_routing(self) -> None:
+        metrics = eval_agents.evaluate_agents()
+        self.assertEqual(metrics["unrouted"], [])
+        self.assertGreaterEqual(metrics["hit_rate"], 0.80)
 
 
 if __name__ == "__main__":

@@ -83,6 +83,18 @@ TOOLS: list[dict[str, Any]] = [
             "required": ["query"],
         },
     },
+    {
+        "name": "skills_read_skill",
+        "description": "Read the full Markdown content of a skill, custom agent, or doc inside SkiilsToIAs by relative path or name.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "path": {"type": "string", "description": "Relative path (e.g. development/brainstorming/SKILL.md) or bare skill/agent name"},
+                "max_chars": {"type": "integer", "default": 24000, "minimum": 500, "maximum": 100000},
+            },
+            "required": ["path"],
+        },
+    },
 ]
 
 
@@ -167,6 +179,33 @@ def graph_query(
     }
 
 
+def read_skill(path: str, max_chars: int = 24000) -> dict[str, Any]:
+    raw = path.strip().replace("\\", "/")
+    if not raw:
+        raise ValueError("path is required")
+    repo_root = REPO_ROOT.resolve()
+    candidate = (repo_root / raw).resolve()
+    if not candidate.is_relative_to(repo_root):
+        raise ValueError("Access denied: path escapes repository root")
+    if not candidate.is_file() and "/" not in raw:
+        agent_cand = (repo_root / "custom-agents" / f"{raw}.md").resolve()
+        if agent_cand.is_file():
+            candidate = agent_cand
+        else:
+            matches = sorted(repo_root.glob(f"*/{raw}/SKILL.md"))
+            if matches:
+                candidate = matches[0].resolve()
+    if not candidate.is_file() or candidate.suffix.lower() != ".md":
+        raise FileNotFoundError(f"Markdown skill/agent not found: {path}")
+    text = candidate.read_text(encoding="utf-8", errors="replace")
+    truncated = len(text) > max_chars
+    return {
+        "path": str(candidate.relative_to(repo_root)).replace("\\", "/"),
+        "truncated": truncated,
+        "content": text[:max_chars],
+    }
+
+
 def execute_tool(name: str, args: dict[str, Any]) -> Any:
     if name == "skills_rag_search":
         db = REPO_ROOT / ".cache" / "rag_index.db"
@@ -212,6 +251,11 @@ def execute_tool(name: str, args: dict[str, Any]) -> Any:
         return graph_query(
             query=str(args["query"]),
             max_nodes=max(1, min(50, int(args.get("max_nodes", 20)))),
+        )
+    if name == "skills_read_skill":
+        return read_skill(
+            path=str(args["path"]),
+            max_chars=max(500, min(100000, int(args.get("max_chars", 24000)))),
         )
     raise KeyError(f"Unknown tool: {name}")
 
