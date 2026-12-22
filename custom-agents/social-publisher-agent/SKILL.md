@@ -89,6 +89,7 @@ O **`social-publisher-agent`** orquestra diretamente skills e MCPs especializado
 
 | Skill / MCP | Categoria | Papel na Operação |
 |---|---|---|
+| [`brainstorming`](../development/brainstorming/SKILL.md) & [`brandkit`](../design/brandkit/SKILL.md) | `development` / `design` | **Obrigatório antes de criar/atualizar:** alinhamento criativo, paleta, mockups e identidade visual a partir de referências. |
 | [`supoclip`](../mcps/supoclip/README.md) | `mcps` | Corte inteligente de vídeos longos em Reels/Shorts verticais com legendas dinâmicas e B-roll. |
 | [`shots-studio`](../mcps/shots-studio/README.md) | `mcps` | Geração de mockups 3D, frames macOS, Safari e presets de paletas no Shots.so. |
 | [`buffer`](../mcps/buffer/README.md) | `mcps` | Agendamento e publicação automática de posts no LinkedIn e Instagram. |
@@ -107,9 +108,19 @@ O **`social-publisher-agent`** orquestra diretamente skills e MCPs especializado
 
 ---
 
-## 🚀 3. PLAYBOOK DE EXECUÇÃO: DO CÓDIGO AO POST PUBLICADO
+## 🚀 3. PLAYBOOK DE EXECUÇÃO: DO CÓDIGO (OU MÍDIA BASE) AO POST PUBLICADO
 
-Quando o usuário disser: *"Crie um post para o LinkedIn e Instagram sobre este projeto"*:
+### 📥 Passo 0 (Quando o Usuário Envia Prints ou Vídeos Base — `assets/inbox/` ou caminhos no chat)
+1. **Inspeção Real da Mídia Fornecida:**
+   - **Prints (`.png`, `.jpg`, `.webp`):** inspecionar via `view_file` para extrair layout, paleta, tipografia, UI e elementos-chave.
+   - **Vídeos (`.mp4`, `.mov`, `.webm`):** inspecionar duração, resolução, cenas e ritmo via `ffmpeg` / `concat` / `supoclip`.
+2. **Inventário Tipado (TypeSafe AI):** catalogar cada arquivo (`path`, `type: print | video`, `role: referencia_visual | materia_prima`, `goal`) antes de produzir qualquer peça.
+3. **Escolha do Modo via `ask_question`:**
+   - **Modo A — Referência Visual:** usa os prints/vídeos como base estética + **`brainstorming` + `brandkit`** para criar novo mockup, identidade ou layout inspirado neles.
+   - **Modo B — Matéria-Prima Direta:** edita/envelopa seus próprios prints (`shots-studio` `framecraft_*`) ou vídeos (`supoclip`, `concat`, `video-producer-agent` / Remotion) para Reels, Carrossel ou post.
+   - **Modo C — Híbrido:** combina seus prints/vídeos base com novas capturas ao vivo (`chrome-devtools-mcp` / `playwright-cli`).
+
+Quando o usuário disser: *"Crie um post para o LinkedIn e Instagram sobre este projeto"* (ou enviar prints/vídeos em `assets/inbox/`):
 
 1. **Passo 1: Reconhecimento do Projeto:**
    - Inspecione o `README.md`, tecnologias usadas (`package.json`, `Cargo.toml`, etc.) e a dor que o projeto resolve.
@@ -144,8 +155,8 @@ Quando o usuário disser: *"Crie um post para o LinkedIn e Instagram sobre este 
 - 🐙 **[`github-profile-agent`](github-profile-agent.md):** Alinha os destaques de repositórios para divulgação de autoridade.
 - 🛡️ **[`git-master-agent`](git-master-agent.md):** Portão final de fechamento, versionamento e salvamento de prints/vídeos.
 
-### Kit Universal Obrigatório Sempre Ativo (Top 20 Pilares Transversais):
-1. `brainstorming` | 2. `grill-me` | 3. `architecture` | 4. `context7-mcp` | 5. `obsidian-vault` | 6. `caveman` | 7. `code-review` | 8. `agent-browser` | 9. `lighthouse` | 10. `deploy-to-vercel` | 11. `security-review` | 12. `verification-loop` | 13. `tdd-workflow` | 14. `design-taste-frontend` | 15. `write-spec` | 16. `search-first` | 17. `coding-standards` | 18. `postgres-patterns` | 19. **`typesafe-ai` (MANDATÓRIO) | 21. `ponytail` (Anti-Overengineering Mandatório)** | 20. `production-audit` / `seo-audit`.
+### Kit Universal Obrigatório Sempre Ativo (Top 21 Pilares Transversais):
+1. `brainstorming` | 2. `grill-me` | 3. `architecture` | 4. `context7-mcp` | 5. `obsidian-vault` | 6. `caveman` | 7. `code-review` | 8. `agent-browser` | 9. `lighthouse` | 10. `deploy-to-vercel` | 11. `security-review` | 12. `verification-loop` | 13. `tdd-workflow` | 14. **`brandkit` & `design-taste-frontend`** | 15. `write-spec` | 16. `search-first` | 17. `coding-standards` | 18. `postgres-patterns` | 19. **`typesafe-ai` (MANDATÓRIO)** | 20. `production-audit` / `seo-audit` | 21. **`ponytail` (Anti-Overengineering Mandatório)**.
 ---
 
 ## 🎬 5. CATÁLOGO DE PROMPTS DE MOTION, VÍDEO & REELS (10 ESTILOS)
