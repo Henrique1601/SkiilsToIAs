@@ -1,0 +1,18 @@
+{
+  "name": "skiilstoias",
+  "displayName": "SkiilsToIAs",
+  "version": "1.2.0",
+  "description": "Sistema operacional de engenharia com 22 agentes especialistas, Kit Universal Top 21 skills e servidor MCP RAG local.",
+  "author": {
+    "name": "Henrique Bezerra Dos Santos",
+    "url": "https://github.com/Henrique1601"
+  },
+  "homepage": "https://skiilstoias-catalog.netlify.app",
+  "repository": "https://github.com/Henrique1601/SkiilsToIAs",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "/global-master-agent audite este projeto e proponha o plano de ação",
+    "Use skills_rag_search para encontrar as melhores skills para esta stack",
+    "/git-master-agent verifique o status remoto e prepare o commit"
+  ]
+}

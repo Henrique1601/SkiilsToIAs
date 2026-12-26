@@ -21,6 +21,7 @@ import concat_mcp
 import eval_agents
 import eval_rag
 import graph_enrich
+import install
 import job_copilot_log
 import mcp_health
 import project_brain
@@ -312,6 +313,53 @@ class TestBootstrapAndSyncAndMcp(unittest.TestCase):
         metrics = eval_agents.evaluate_agents()
         self.assertEqual(metrics["unrouted"], [])
         self.assertGreaterEqual(metrics["hit_rate"], 0.80)
+
+    def test_install_profiles_and_plugin_bundle(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            core_skill = root / "development" / "brainstorming"
+            extra_skill = root / "marketing" / "extra-skill"
+            core_skill.mkdir(parents=True)
+            extra_skill.mkdir(parents=True)
+            (core_skill / "SKILL.md").write_text("---\nname: brainstorming\ndescription: core\n---\n", encoding="utf-8")
+            (extra_skill / "SKILL.md").write_text("---\nname: extra-skill\ndescription: extra\n---\n", encoding="utf-8")
+
+            agents_dir = root / "custom-agents"
+            agents_dir.mkdir(parents=True)
+            (agents_dir / "demo-agent.md").write_text("# Demo Agent\n", encoding="utf-8")
+
+            rules_dir = root / "rules"
+            rules_dir.mkdir(parents=True)
+            (rules_dir / "global-ecosystem.md").write_text(
+                "---\ntrigger: always_on\n---\n# Global Rule\n", encoding="utf-8"
+            )
+
+            plugin_dir = root / "plugin"
+            plugin_dir.mkdir(parents=True)
+            (plugin_dir / "plugin.json").write_text('{"name":"skiilstoias"}', encoding="utf-8")
+
+            scripts_dir = root / "scripts"
+            scripts_dir.mkdir(parents=True)
+            (scripts_dir / "skills_mcp.py").write_text("# stub\n", encoding="utf-8")
+
+            out_core = Path(tmp) / "out-core"
+            out_full = Path(tmp) / "out-full"
+            self.assertEqual(install.install_skills(root, out_core, preserve_categories=False, profile="core"), 1)
+            self.assertTrue((out_core / "brainstorming" / "SKILL.md").is_file())
+            self.assertFalse((out_core / "extra-skill").exists())
+            self.assertEqual(install.install_skills(root, out_full, preserve_categories=False, profile="full"), 2)
+
+            plugin_out = Path(tmp) / "plugin-out"
+            install.install_plugin(root, plugin_out, profile="core")
+            self.assertTrue((plugin_out / "plugin.json").is_file())
+            agents_md = (plugin_out / "rules" / "AGENTS.md").read_text(encoding="utf-8")
+            self.assertFalse(agents_md.startswith("---"))
+            self.assertIn("# Global Rule", agents_md)
+            mcp_text = (plugin_out / "mcp_config.json").read_text(encoding="utf-8")
+            self.assertIn('"skiilstoias-rag"', mcp_text)
+            self.assertTrue((plugin_out / "skills" / "brainstorming" / "SKILL.md").is_file())
+            self.assertFalse((plugin_out / "skills" / "extra-skill").exists())
+            self.assertTrue((plugin_out / "agents" / "demo-agent.md").is_file())
 
 
 if __name__ == "__main__":

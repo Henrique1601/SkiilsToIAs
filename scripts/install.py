@@ -43,6 +43,52 @@ REPO_CATEGORIES = [
     "utilities",
 ]
 
+CORE_SKILLS: set[str] = {
+    "brainstorming",
+    "brandkit",
+    "grill-me",
+    "grill-with-docs",
+    "architecture",
+    "architecture-decision-records",
+    "context7-mcp",
+    "obsidian-vault",
+    "caveman",
+    "caveman-commit",
+    "caveman-review",
+    "code-review",
+    "agent-browser",
+    "browser-qa",
+    "lighthouse",
+    "deploy-to-vercel",
+    "security-review",
+    "accidental-data-loss-prevention",
+    "verification-loop",
+    "tdd-workflow",
+    "design-taste-frontend",
+    "ui-ux-pro-max",
+    "write-spec",
+    "search-first",
+    "repo-scan",
+    "graphify",
+    "coding-standards",
+    "error-handling",
+    "postgres-patterns",
+    "database-migrations",
+    "typesafe-ai",
+    "production-audit",
+    "seo-audit",
+    "ponytail",
+}
+
+DEV_CATEGORIES = (
+    "ai-agents",
+    "backend-database",
+    "design",
+    "development",
+    "devops-cloud",
+    "utilities",
+)
+
 DEFAULT_MCPS = {
     "prospector-crm": {
         "url": "https://api-prospector-delta.vercel.app/api/mcp",
@@ -198,6 +244,7 @@ def get_paths():
         "gemini_skills": home / ".gemini" / "config" / "skills",
         "gemini_agents": home / ".gemini" / "config" / "agents",
         "gemini_mcp": home / ".gemini" / "config" / "mcp_config.json",
+        "gemini_plugin": home / ".gemini" / "config" / "plugins" / "skiilstoias",
         
         "claude_skills": home / ".claude" / "skills",
         "claude_desktop_config": (
@@ -228,29 +275,94 @@ def copy_tree_safe(src: Path, dst: Path):
     return copied
 
 
-def install_skills(repo_root: Path, target_dir: Path, preserve_categories: bool = True):
-    print(f"\n📦 Instalando Skills em: {target_dir}")
+def _strip_frontmatter(text: str) -> str:
+    """Remove leading YAML frontmatter block from markdown text if present."""
+    if text.startswith("---"):
+        parts = text.split("---", 2)
+        if len(parts) == 3:
+            return parts[2].lstrip("\r\n")
+    return text
+
+
+def install_skills(repo_root: Path, target_dir: Path, preserve_categories: bool = True, profile: str = "full"):
+    print(f"\n📦 Instalando Skills (profile={profile}) em: {target_dir}")
     target_dir.mkdir(parents=True, exist_ok=True)
     total_skills = 0
+    categories = DEV_CATEGORIES if profile == "dev" else REPO_CATEGORIES
 
-    for cat in REPO_CATEGORIES:
+    for cat in categories:
         src_cat = repo_root / cat
         if not src_cat.is_dir():
             continue
 
         for skill_file in src_cat.glob("**/SKILL.md"):
             skill_dir = skill_file.parent
+            if profile == "core" and skill_dir.name not in CORE_SKILLS:
+                continue
             if preserve_categories:
                 rel = skill_dir.relative_to(src_cat)
                 dest_skill = target_dir / cat / rel
             else:
                 dest_skill = target_dir / skill_dir.name
-            
+
             copy_tree_safe(skill_dir, dest_skill)
             total_skills += 1
 
-    print(f"   ✅ {total_skills} skills instaladas com sucesso!")
+    print(f"   ✅ {total_skills} skills instaladas (profile={profile}) com sucesso!")
     return total_skills
+
+
+def install_plugin(repo_root: Path, target_dir: Path, profile: str = "core") -> Path:
+    """Build and install the native Antigravity plugin bundle."""
+    print(f"\n🧩 Instalando Plugin Antigravity (profile={profile}) em: {target_dir}")
+    target_dir.mkdir(parents=True, exist_ok=True)
+
+    manifest_src = repo_root / "plugin" / "plugin.json"
+    if not manifest_src.is_file():
+        raise FileNotFoundError(f"Manifesto do plugin não encontrado: {manifest_src}")
+    shutil.copy2(manifest_src, target_dir / "plugin.json")
+
+    logo_src = repo_root / "assets" / "logo.png"
+    if logo_src.is_file():
+        logo_dst = target_dir / "assets" / "logo.png"
+        logo_dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(logo_src, logo_dst)
+
+    rule_src = repo_root / "rules" / "global-ecosystem.md"
+    if rule_src.is_file():
+        rule_dst = target_dir / "rules" / "AGENTS.md"
+        rule_dst.parent.mkdir(parents=True, exist_ok=True)
+        cleaned_rule = _strip_frontmatter(rule_src.read_text(encoding="utf-8"))
+        rule_dst.write_text(cleaned_rule, encoding="utf-8")
+
+    mcp_payload = {
+        "mcpServers": {
+            "skiilstoias-rag": {
+                "command": sys.executable,
+                "args": [str((repo_root / "scripts" / "skills_mcp.py").resolve())],
+            }
+        }
+    }
+    (target_dir / "mcp_config.json").write_text(
+        json.dumps(mcp_payload, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+    install_skills(repo_root, target_dir / "skills", preserve_categories=False, profile=profile)
+
+    agents_src = repo_root / "custom-agents"
+    if agents_src.is_dir():
+        agents_dst = target_dir / "agents"
+        agents_dst.mkdir(parents=True, exist_ok=True)
+        agent_count = 0
+        for item in sorted(agents_src.glob("*.md")):
+            if item.name.lower() in ("readme.md", "prompts_motion_social.md"):
+                continue
+            shutil.copy2(item, agents_dst / item.name)
+            agent_count += 1
+        print(f"   ✅ {agent_count} agentes incluídos no plugin!")
+
+    print(f"   ✅ Plugin Antigravity pronto em: {target_dir}")
+    return target_dir
 
 
 def install_custom_agents(repo_root: Path, target_dir: Path):
@@ -324,15 +436,26 @@ def main():
     parser.add_argument("--mcp-only", action="store_true", help="Instala apenas as configurações de servidores MCP")
     parser.add_argument("--skills-only", action="store_true", help="Instala apenas as skills")
     parser.add_argument("--with-hook", action="store_true", help="Instala o hook git pre-commit (audit_repo + catalog check)")
+    parser.add_argument(
+        "--profile",
+        choices=["core", "dev", "full"],
+        default="full",
+        help="Perfil de instalação de skills: core (Kit Universal Top 21), dev (categorias de engenharia) ou full (todas)",
+    )
+    parser.add_argument(
+        "--plugin",
+        action="store_true",
+        help="Instala/atualiza o bundle de plugin nativo do Antigravity em ~/.gemini/config/plugins/skiilstoias",
+    )
     args = parser.parse_args()
 
-    default_all = not (args.gemini or args.claude or args.mcp_only or args.skills_only)
+    default_all = not (args.gemini or args.claude or args.mcp_only or args.skills_only or args.plugin)
     paths = get_paths()
 
     # 1. Antigravity / Gemini CLI
     if default_all or args.all or args.gemini:
         if not args.mcp_only:
-            install_skills(repo_root, paths["gemini_skills"], preserve_categories=False)
+            install_skills(repo_root, paths["gemini_skills"], preserve_categories=False, profile=args.profile)
             install_custom_agents(repo_root, paths["gemini_agents"])
             install_custom_agents(repo_root, Path.home() / ".agents" / "custom-agents")
         if not args.skills_only:
@@ -341,14 +464,18 @@ def main():
     # 2. Claude Code & Claude Desktop
     if default_all or args.all or args.claude:
         if not args.mcp_only:
-            install_skills(repo_root, paths["claude_skills"], preserve_categories=False)
+            install_skills(repo_root, paths["claude_skills"], preserve_categories=False, profile=args.profile)
         if not args.skills_only and paths["claude_desktop_config"].parent.exists():
             update_mcp_config(paths["claude_desktop_config"])
 
     # 3. Cursor & OpenClaw
     if default_all or args.all:
         if not args.mcp_only:
-            install_skills(repo_root, paths["openclaw_skills"], preserve_categories=False)
+            install_skills(repo_root, paths["openclaw_skills"], preserve_categories=False, profile=args.profile)
+
+    # 4. Native Antigravity Plugin Bundle
+    if args.plugin:
+        install_plugin(repo_root, paths["gemini_plugin"], profile=args.profile)
 
     if args.with_hook and (repo_root / ".git" / "hooks").is_dir():
         from sync_all import install_pre_commit_hook
@@ -358,7 +485,7 @@ def main():
     print("\n" + "=" * 80)
     print("✨ INSTALAÇÃO E ATUALIZAÇÃO CONCLUÍDAS COM SUCESSO!")
     print("================================================================================")
-    print("👉 Suas IAs (Antigravity, Claude, Cursor) já estão com skills, 17 agentes e MCPs ativos!")
+    print("👉 Suas IAs (Antigravity, Claude, Cursor) já estão com skills, 22 agentes e MCPs ativos!")
     print("👉 Chame 'global-master-agent' ou 'skills-orchestrator' para começar qualquer projeto.")
     print("=" * 80 + "\n")
 
