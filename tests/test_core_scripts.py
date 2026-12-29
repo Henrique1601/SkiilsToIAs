@@ -410,6 +410,88 @@ class TestBootstrapAndSyncAndMcp(unittest.TestCase):
         brain_hits = skills_mcp.execute_tool("skills_project_brain_query", {"query": "SkiilsToIAs", "limit": 2})
         self.assertIsInstance(brain_hits, list)
 
+    def test_telemetry_v2_real_tokens_and_full_dashboard(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            db_path = root / "runs.db"
+            log_path = root / "telemetry.jsonl"
+            settings_path = root / "settings.json"
+            cat_path = root / "catalog.json"
+            cat_path.write_text(
+                '{"counts":{"total":2,"skills":1,"agents":1,"mcps":0,"estimated_tokens_total":9500},'
+                '"categories":["ai-agents"],"items":['
+                '{"name":"heavy-skill","type":"skill","category":"ai-agents","path":"ai-agents/heavy/SKILL.md","estimated_tokens":9000},'
+                '{"name":"global-master-agent","type":"agent","category":"agents","path":"custom-agents/global-master-agent.md","estimated_tokens":500}'
+                ']}',
+                encoding="utf-8",
+            )
+            agent_telemetry.record_event(
+                "global-master-agent",
+                "orchestrate",
+                "ok",
+                125.0,
+                log_path=log_path,
+                db_path=db_path,
+                run_id="r-1",
+                tokens_estimated=0,
+                tokens_is_estimate=False,
+                model="gemini-2.5-pro",
+                input_tokens=1000,
+                output_tokens=200,
+                cost_usd=0.0033,
+            )
+            ho = agent_telemetry.record_handoff(
+                {
+                    "from_agent": "global-master-agent",
+                    "to_agent": "qa-testing-agent",
+                    "goal": "Check layout",
+                    "status": "blocked",
+                    "run_id": "r-1",
+                    "iteration": 3,
+                    "verdict": "rework",
+                    "tokens_estimated": 2400,
+                    "model": "gemini-2.5-pro",
+                    "findings": ["overflow"],
+                    "files_changed": ["src/App.tsx"],
+                },
+                db_path=db_path,
+            )
+            self.assertEqual(ho["model"], "gemini-2.5-pro")
+            runs = agent_telemetry.query_runs(db_path=db_path)
+            self.assertFalse(runs["recent_events"][0]["tokens_is_estimate"])
+            self.assertEqual(runs["recent_events"][0]["input_tokens"], 1000)
+            self.assertEqual(runs["recent_handoffs"][0]["files_changed"], ["src/App.tsx"])
+
+            live = dashboard.build_full_telemetry_payload(
+                mode="live",
+                catalog_path=cat_path,
+                db_path=db_path,
+                log_path=log_path,
+                settings_path=settings_path,
+                antigravity_root=root / "no-ag",
+                claude_root=root / "no-cl",
+            )
+            self.assertEqual(live["periods"]["all"]["real_tokens"], 1200)
+            self.assertEqual(live["periods"]["all"]["estimated_tokens"], 2400)
+            self.assertFalse(live["session_logs"]["claude"]["available"])
+            alert_ids = {a["id"] for a in live["alerts"]}
+            self.assertIn("high_context_catalog", alert_ids)
+            self.assertIn("max_rework_reached", alert_ids)
+
+            demo = dashboard.build_full_telemetry_payload(
+                mode="demo",
+                catalog_path=cat_path,
+                db_path=db_path,
+                log_path=log_path,
+                settings_path=settings_path,
+                antigravity_root=root / "no-ag",
+                claude_root=root / "no-cl",
+            )
+            self.assertEqual(demo["mode"], "demo")
+            self.assertGreater(demo["periods"]["all"]["real_tokens"], 0)
+            self.assertGreaterEqual(len(demo["orchestrator_vs_subagents"]), 2)
+
+
 
 if __name__ == "__main__":
     unittest.main()

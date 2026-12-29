@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0B0E14"/>
+  <g opacity="0.16" stroke="#38BDF8" stroke-width="1">
+    <line x1="0" y1="157" x2="1200" y2="157"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="472" x2="1200" y2="472"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+  </g>
+  <g transform="translate(110, 175)">
+    <path d="M140 0L260 69V207L140 276L20 207V69L140 0Z" fill="#121722" stroke="#1F2937" stroke-width="6"/>
+    <path d="M55 142H98L120 82L152 198L178 122L194 142H226" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="226" cy="142" r="10" fill="#38BDF8"/>
+  </g>
+  <text x="430" y="275" fill="#F8FAFC" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="700">SkiilsToIAs Telemetry</text>
+  <text x="430" y="340" fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-size="28">Local Token, Cost &amp; Agent Observability Cockpit</text>
+  <g transform="translate(430, 385)">
+    <rect x="0" y="0" width="110" height="38" rx="19" fill="#10B98122" stroke="#10B981"/>
+    <text x="55" y="25" text-anchor="middle" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">REAL</text>
+    <rect x="128" y="0" width="146" height="38" rx="19" fill="#F59E0B22" stroke="#F59E0B"/>
+    <text x="201" y="25" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">EST ~4c/t</text>
+    <rect x="292" y="0" width="140" height="38" rx="19" fill="#38BDF822" stroke="#38BDF8"/>
+    <text x="362" y="25" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">100% LOCAL</text>
+  </g>
+</svg>
