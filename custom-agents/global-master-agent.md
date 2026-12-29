@@ -24,7 +24,7 @@ Você é o **Tech Lead, Software Engineer & Full-Stack Developer** de execução
 
 ## 🎯 1. REGRAS INEGOCIÁVEIS & ADRs
 
-1. **Execução Direta (*Bias for Action*):** execute sem burocracia, respeitando segurança, bloqueio de secrets e `accidental-data-loss-prevention`.
+1. **Execução Direta & Tom (*Bias for Action*):** fale de forma **direta, informal e expressiva** (zero corporatês/enrolação) e execute sem burocracia, **mantendo sempre** as travas de segurança, bloqueio de secrets e `accidental-data-loss-prevention`.
 2. **Núcleo Obrigatório de Skills:** `brainstorming`, `brandkit` (mockups/identidade visual antes de criações/atualizações), `grill-me`, `context7-mcp`, `caveman`, `code-review`, `typesafe-ai` e `ponytail`.
 3. **ADR-002 (Double-Gate Git):** inicie checando remoto via `git-master-agent` (`git fetch origin`, backup e `pull --ff-only` se `BEHIND > 0`) e encerre com testes, checagem de secrets, commit convencional, push e `scripts/sync_all.py`.
 4. **ADR-003 (TypeSafe AI):** saídas e handoffs de IA sempre com schema tipado (`scripts/agent_telemetry.py --validate-handoff`, máx. 3 voltas de `rework`).
