@@ -14,7 +14,9 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import agent_telemetry
 import mcp_health
+import project_brain
 import rag_search
 
 SERVER_INFO = {"name": "skiilstoias-mcp", "version": "1.1.0"}
@@ -93,6 +95,27 @@ TOOLS: list[dict[str, Any]] = [
                 "max_chars": {"type": "integer", "default": 24000, "minimum": 500, "maximum": 100000},
             },
             "required": ["path"],
+        },
+    },
+    {
+        "name": "skills_project_brain_query",
+        "description": "Query a project's local Project Brain FTS5 index (docs/brain/ and README.md).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "Search query term"},
+                "project": {"type": "string", "description": "Project path (defaults to SkiilsToIAs root)"},
+                "limit": {"type": "integer", "default": 5, "minimum": 1, "maximum": 20},
+            },
+            "required": ["query"],
+        },
+    },
+    {
+        "name": "skills_telemetry_report",
+        "description": "Return aggregated usage counts by agent and status from .cache/agent_telemetry.jsonl.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
         },
     },
 ]
@@ -257,6 +280,13 @@ def execute_tool(name: str, args: dict[str, Any]) -> Any:
             path=str(args["path"]),
             max_chars=max(500, min(100000, int(args.get("max_chars", 24000)))),
         )
+    if name == "skills_project_brain_query":
+        proj_arg = args.get("project")
+        proj_path = Path(str(proj_arg)).resolve() if proj_arg else REPO_ROOT.resolve()
+        limit = max(1, min(20, int(args.get("limit", 5))))
+        return project_brain.query_brain(proj_path, str(args["query"]), limit=limit)
+    if name == "skills_telemetry_report":
+        return agent_telemetry.summarize_telemetry()
     raise KeyError(f"Unknown tool: {name}")
 
 

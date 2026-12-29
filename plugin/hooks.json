@@ -1,0 +1,27 @@
+{
+  "skiilstoias-safety-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{PYTHON} \"{REPO_ROOT}/scripts/hook_guard.py\" --mode pre-tool",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "skiilstoias-telemetry": {
+    "enabled": true,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "{PYTHON} \"{REPO_ROOT}/scripts/hook_guard.py\" --mode stop",
+        "timeout": 5
+      }
+    ]
+  }
+}

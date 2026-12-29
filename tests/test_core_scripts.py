@@ -21,6 +21,7 @@ import concat_mcp
 import eval_agents
 import eval_rag
 import graph_enrich
+import hook_guard
 import install
 import job_copilot_log
 import mcp_health
@@ -337,6 +338,10 @@ class TestBootstrapAndSyncAndMcp(unittest.TestCase):
             plugin_dir = root / "plugin"
             plugin_dir.mkdir(parents=True)
             (plugin_dir / "plugin.json").write_text('{"name":"skiilstoias"}', encoding="utf-8")
+            (plugin_dir / "hooks.json").write_text(
+                '{"guard":{"PreToolUse":[{"matcher":"run_command","hooks":[{"type":"command","command":"{PYTHON} \\"{REPO_ROOT}/scripts/hook_guard.py\\" --mode pre-tool"}]}]}}',
+                encoding="utf-8",
+            )
 
             scripts_dir = root / "scripts"
             scripts_dir.mkdir(parents=True)
@@ -360,6 +365,18 @@ class TestBootstrapAndSyncAndMcp(unittest.TestCase):
             self.assertTrue((plugin_out / "skills" / "brainstorming" / "SKILL.md").is_file())
             self.assertFalse((plugin_out / "skills" / "extra-skill").exists())
             self.assertTrue((plugin_out / "agents" / "demo-agent.md").is_file())
+            hooks_text = (plugin_out / "hooks.json").read_text(encoding="utf-8")
+            self.assertNotIn("{PYTHON}", hooks_text)
+            self.assertNotIn("{REPO_ROOT}", hooks_text)
+
+    def test_hook_guard_safety_and_mcp_brain_telemetry(self) -> None:
+        self.assertIsNotNone(hook_guard.check_command_safety("rm -rf /"))
+        self.assertIsNotNone(hook_guard.check_command_safety("git push --force origin main"))
+        self.assertIsNone(hook_guard.check_command_safety("git status"))
+        report = skills_mcp.execute_tool("skills_telemetry_report", {})
+        self.assertIn("total_events", report)
+        brain_hits = skills_mcp.execute_tool("skills_project_brain_query", {"query": "SkiilsToIAs", "limit": 2})
+        self.assertIsInstance(brain_hits, list)
 
 
 if __name__ == "__main__":
