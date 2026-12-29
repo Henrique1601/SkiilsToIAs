@@ -100,6 +100,11 @@ def parse_frontmatter(text: str) -> dict[str, str]:
     return data
 
 
+def estimate_tokens(text: str) -> int:
+    """Rough char-based token estimate (~4 chars/token) labeled as estimate."""
+    return max(1, len(text) // 4)
+
+
 def clean_markdown_text(text: str) -> str:
     """Strip common inline markdown formatting for concise plain-text descriptions."""
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
@@ -165,6 +170,7 @@ def collect_skills(root: Path) -> list[dict[str, str]]:
                 "description": description,
                 "path": rel.as_posix(),
                 "install_hint": f"npx skills add {REPO_SLUG} --skill {name}",
+                "estimated_tokens": estimate_tokens(content),
             }
         )
     return items
@@ -192,6 +198,7 @@ def collect_agents(root: Path) -> list[dict[str, str]]:
                 "description": description,
                 "path": rel.as_posix(),
                 "install_hint": rel.as_posix(),
+                "estimated_tokens": estimate_tokens(content),
             }
         )
     return items
@@ -216,6 +223,7 @@ def collect_mcps(root: Path) -> list[dict[str, str]]:
                 "description": description,
                 "path": rel.as_posix(),
                 "install_hint": rel.as_posix(),
+                "estimated_tokens": estimate_tokens(content),
             }
         )
     return items
@@ -239,6 +247,7 @@ def collect_catalog_data(root: Path = REPO_ROOT) -> dict:
             "skills": len(skills),
             "agents": len(agents),
             "mcps": len(mcps),
+            "estimated_tokens_total": sum(item["estimated_tokens"] for item in items),
         },
         "categories": categories,
         "items": items,

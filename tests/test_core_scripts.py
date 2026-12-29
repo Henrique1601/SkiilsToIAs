@@ -18,6 +18,7 @@ import agent_telemetry
 import audit_repo
 import build_catalog
 import concat_mcp
+import dashboard
 import eval_agents
 import eval_rag
 import graph_enrich
@@ -294,21 +295,52 @@ class TestBootstrapAndSyncAndMcp(unittest.TestCase):
                 "to_agent": "qa-testing-agent",
                 "goal": "Run E2E suite",
                 "status": "done",
+                "run_id": "run-1",
+                "iteration": 2,
+                "verdict": "approved",
                 "files_changed": ["src/app.py"],
                 "checks_run": ["pytest"],
+                "tokens_estimated": 1200,
             }
         )
         self.assertEqual(norm["status"], "done")
+        self.assertEqual(norm["verdict"], "approved")
+        self.assertEqual(norm["iteration"], 2)
         with self.assertRaises(ValueError):
             agent_telemetry.validate_handoff({"from_agent": "a", "to_agent": "b", "goal": "x", "status": "invalid"})
+        with self.assertRaises(ValueError):
+            agent_telemetry.validate_handoff(
+                {"from_agent": "a", "to_agent": "b", "goal": "x", "status": "needs_review", "iteration": 4}
+            )
 
         with tempfile.TemporaryDirectory() as tmp:
             log_path = Path(tmp) / "telemetry.jsonl"
-            agent_telemetry.record_event("qa-testing-agent", "run_tests", "ok", 42.5, log_path)
-            agent_telemetry.record_event("git-master-agent", "push", "ok", 15.0, log_path)
+            db_path = Path(tmp) / "runs.db"
+            agent_telemetry.record_event("qa-testing-agent", "run_tests", "ok", 42.5, log_path, db_path=db_path, tokens_estimated=300)
+            agent_telemetry.record_event("git-master-agent", "push", "ok", 15.0, log_path, db_path=db_path, tokens_estimated=150)
+            agent_telemetry.record_handoff(norm, db_path=db_path)
             summary = agent_telemetry.summarize_telemetry(log_path)
             self.assertEqual(summary["total_events"], 2)
             self.assertEqual(summary["by_agent"]["qa-testing-agent"], 1)
+            runs = agent_telemetry.query_runs(db_path=db_path)
+            self.assertEqual(runs["total_events"], 2)
+            self.assertEqual(runs["total_handoffs"], 1)
+            self.assertEqual(runs["tokens_estimated_total"], 1650)
+
+    def test_catalog_tokens_and_dashboard_payload(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            skill_dir = root / "development" / "demo-skill"
+            skill_dir.mkdir(parents=True)
+            (skill_dir / "SKILL.md").write_text("---\nname: demo-skill\ndescription: d\n---\n" + ("word " * 100), encoding="utf-8")
+            out = root / "docs" / "catalog" / "catalog.json"
+            cat = build_catalog.build_catalog(root=root, output=out)
+            self.assertGreater(cat["items"][0]["estimated_tokens"], 50)
+            self.assertGreater(cat["counts"]["estimated_tokens_total"], 50)
+            dash = dashboard.build_dashboard_data(catalog_path=out, db_path=root / "runs.db", log_path=root / "t.jsonl")
+            self.assertIn("counts", dash)
+            self.assertIn("telemetry", dash)
+            self.assertIn("top_heavy_items", dash)
 
     def test_eval_agents_routing(self) -> None:
         metrics = eval_agents.evaluate_agents()

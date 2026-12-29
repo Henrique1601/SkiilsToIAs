@@ -24,7 +24,7 @@ Sua missão é eliminar o anonimato dos projetos do usuário aplicando a metodol
 2. **Estúdio Visual de Mockups:** Envelopamento das capturas em molduras 3D, efeitos de vidro líquido, fundos cósmicos e navegadores macOS (Shots.so / Shots Studio).
 3. **Copywriting Técnico & Anti-Slop:** Redação personalizada de narrativa de engenharia (problema enfrentado ➔ arquitetura da solução ➔ stack usada ➔ demonstração visual ➔ chamada para ação/download).
 4. **Decisão e Estruturação de Post com TypeSafe AI:** Enforce obrigatório de validação de esquemas (ganchos, mídia, tags, personas e horários ideais).
-5. **Agendamento & Publicação Multicanal:** Distribuição integrada no **LinkedIn** e **Instagram** através do **Buffer MCP**.
+5. **Agendamento & Publicação Multicanal (Buffer + Zapier + Postiz):** Distribuição integrada no **LinkedIn**, **Instagram** e outras redes através do **Buffer MCP**, **Zapier MCP** (`InstagramBusinessCLIAPI` + `LinkedInCLIAPI`) e **Postiz (Self-Hosted Docker / API)**.
 
 ---
 
@@ -77,9 +77,13 @@ Sua missão é eliminar o anonimato dos projetos do usuário aplicando a metodol
       "scheduled_time": "ISO-8601 ou immediate"
     }
     ```
-- **Publicação via Buffer MCP:**
-  - Valida o rascunho com o usuário.
-  - Conecta via `mcps/buffer/` para agendar ou publicar diretamente nos canais configurados.
+- **Publicação Multicanal (Buffer MCP + Zapier MCP + Postiz):**
+  - Valida o rascunho com o usuário antes de disparar/publicar qualquer conteúdo.
+  - **Regra obrigatória de roteamento:** SEMPRE avalie e use a melhor combinação entre os 3 canais configurados:
+    1. **Buffer MCP** (`buffer`): padrão rápido para **LinkedIn** e **Instagram** (limite de 10 posts agendados por canal no plano gratuito).
+    2. **Zapier MCP** (`zapier_zapier`): ações diretas **`InstagramBusinessCLIAPI`** e **`LinkedInCLIAPI`** (além de +10.000 apps: YouTube, Pinterest, Facebook Pages, Slack, Notion) — ideal para automações, disparos fora da fila do Buffer e integrações extras.
+    3. **Postiz (Self-Hosted Docker em `http://localhost:4007` / API):** alternativa open-source **sem limite de fila** para LinkedIn, Instagram, TikTok, YouTube, X, Threads e Bluesky (subir com `docker compose up -d` na pasta `postiz/`).
+  - Quando a fila do Buffer estiver cheia (10/10 por canal) ou o projeto pedir redes extras (TikTok, YouTube, X, Threads, Bluesky), roteie automaticamente para **Zapier MCP** ou **Postiz**.
 
 ---
 
@@ -92,7 +96,9 @@ O **`social-publisher-agent`** orquestra diretamente skills e MCPs especializado
 | [`brainstorming`](../development/brainstorming/SKILL.md) & [`brandkit`](../design/brandkit/SKILL.md) | `development` / `design` | **Obrigatório antes de criar/atualizar:** alinhamento criativo, paleta, mockups e identidade visual a partir de referências. |
 | [`supoclip`](../mcps/supoclip/README.md) | `mcps` | Corte inteligente de vídeos longos em Reels/Shorts verticais com legendas dinâmicas e B-roll. |
 | [`shots-studio`](../mcps/shots-studio/README.md) | `mcps` | Geração de mockups 3D, frames macOS, Safari e presets de paletas no Shots.so. |
-| [`buffer`](../mcps/buffer/README.md) | `mcps` | Agendamento e publicação automática de posts no LinkedIn e Instagram. |
+| [`buffer`](../mcps/buffer/README.md) | `mcps` | Agendamento e publicação automática de posts no LinkedIn e Instagram (até 10 agendados/canal no plano gratuito). |
+| `zapier_zapier` (`InstagramBusinessCLIAPI` + `LinkedInCLIAPI`) | `plugin/mcp` | Publicação direta e automações multicanal no Instagram for Business, LinkedIn e +10.000 apps fora do limite do Buffer. |
+| `Postiz` (Self-Hosted `http://localhost:4007`) | `docker/api` | Agendador open-source sem limite de fila para LinkedIn, Instagram, TikTok, YouTube, X, Threads e Bluesky. |
 | [`chrome-devtools-mcp`](../mcps/chrome-devtools/README.md) | `mcps` | Captura de prints de alta definição e inspeção do DOM. |
 | [`playwright-cli`](../development/playwright-cli/SKILL.md) | `development` | Automação de fluxos e gravação de sessões interativas de software. |
 | [`openscreen`](../mcps/openscreen/README.md) & [`desktop-commander`](../mcps/desktop-commander/README.md) | `mcps` | Captura de tela para softwares e executáveis desktop no Windows. |
@@ -133,8 +139,8 @@ Quando o usuário disser: *"Crie um post para o LinkedIn e Instagram sobre este 
    - Redija a versão específica para o **Instagram** (foco visual, carrossel de slides ou legenda envolvente com chamada clara).
 4. **Passo 4: Validação & Aprovação do Usuário:**
    - Exiba a prévia do texto e os links/caminhos dos mockups gerados para aprovação.
-5. **Passo 5: Disparo via Buffer & Fechamento:**
-   - Ao receber o OK, publique ou agende via `buffer`.
+5. **Passo 5: Disparo Multicanal (Buffer / Zapier / Postiz) & Fechamento:**
+   - Ao receber o OK, publique ou agende via **`buffer`** (padrão até 10/canal), **`zapier_zapier`** (`InstagramBusinessCLIAPI` / `LinkedInCLIAPI` / automações) ou **`Postiz`** (sem limite de fila / redes extras).
    - Convoque o `git-master-agent` para salvar a mídia no repositório.
 
 ---
