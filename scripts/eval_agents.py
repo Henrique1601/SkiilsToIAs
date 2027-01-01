@@ -27,6 +27,10 @@ GOLDEN_AGENT_ROUTES: list[tuple[str, str]] = [
     ("clickhouse bi sql analytics dashboard", "data-analytics-agent"),
     ("mcp server catalog healthcheck", "mcps-orchestrator"),
     ("git commit push release changelog", "git-master-agent"),
+    ("n8n whatsapp webhook automacao zapier", "automation-ops-agent"),
+    ("rest api pix mercado pago fastapi nestjs", "backend-api-agent"),
+    ("prospeccao b2b leads crm apollo proposta comercial", "sales-prospector-agent"),
+    ("profiling memory leak p95 latency sentry benchmark", "performance-sre-agent"),
 ]
 
 

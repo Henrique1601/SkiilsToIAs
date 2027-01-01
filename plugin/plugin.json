@@ -2,7 +2,7 @@
   "name": "skiilstoias",
   "displayName": "SkiilsToIAs",
   "version": "1.2.0",
-  "description": "Sistema operacional de engenharia com 22 agentes especialistas, Kit Universal Top 21 skills e servidor MCP RAG local.",
+  "description": "Sistema operacional de engenharia com 26 agentes especialistas, Kit Universal Top 21 skills e servidor MCP RAG local.",
   "author": {
     "name": "Henrique Bezerra Dos Santos",
     "url": "https://github.com/Henrique1601"
