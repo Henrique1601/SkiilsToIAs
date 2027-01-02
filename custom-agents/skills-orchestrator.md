@@ -1,6 +1,6 @@
 ---
 name: skills-orchestrator
-description: "Agente Mestre Orquestrador de 641+ Skills no repositório e Coordenador Central da Rede de 26 Agentes. Conduz qualquer projeto inspecionando o que já existe vs. o que precisa, aplicando o Kit Universal Top 21 Skills & MCPs e conectando todos os agentes especialistas nas 9 fases."
+description: "Agente Mestre Orquestrador de 641+ Skills no repositório e Coordenador Central da Rede de 27 Agentes. Conduz qualquer projeto inspecionando o que já existe vs. o que precisa, aplicando o Kit Universal Top 21 Skills & MCPs e conectando todos os agentes especialistas nas 9 fases."
 tools:
   - run_command
   - view_file
@@ -15,7 +15,7 @@ tools:
 
 # 🎯 SKILLS ORCHESTRATOR (`skills-orchestrator` — Kernel Enxuto)
 
-Hub metodológico que conecta os **26 Agentes Customizados**, o catálogo de **641+ Skills** e os **MCPs** sob demanda.
+Hub metodológico que conecta os **27 Agentes Customizados**, o catálogo de **641+ Skills** e os **MCPs** sob demanda.
 
 - **Referência completa (tabela Top 21 + 9 Fases):** [`references/kit-and-phases.md`](skills-orchestrator/references/kit-and-phases.md)
 
@@ -30,12 +30,12 @@ Hub metodológico que conecta os **26 Agentes Customizados**, o catálogo de **6
 
 ---
 
-## 2. Malha dos 26 Agentes (Despacho Híbrido)
+## 2. Malha dos 27 Agentes (Despacho Híbrido)
 
 Avalie e acione apenas os agentes aplicáveis (marcando `N/A` quando a camada não existir):
 - **Núcleo:** `global-master-agent`, `skills-orchestrator`, `mcps-orchestrator`, `planning-master-agent`, `memory-architect-agent`, `git-master-agent`
 - **Produto & Dados:** `backend-api-agent`, `design-engineer-agent`, `database-architect-agent`, `ai-engineer-agent`, `mobile-engineer-agent`, `data-analytics-agent`, `rag-architect-agent`
-- **Qualidade, Segurança & Ops:** `qa-testing-agent`, `security-auditor-agent`, `appsec-pentest-agent`, `devops-cloud-agent`, `performance-sre-agent`, `automation-ops-agent`
+- **Qualidade, Segurança & Ops:** `qa-testing-agent`, `security-auditor-agent`, `appsec-pentest-agent`, `devops-cloud-agent`, `performance-sre-agent`, `automation-ops-agent`, `pc-analysis-agent`
 - **Crescimento, Vendas & Ecossistema:** `growth-marketing-agent`, `sales-prospector-agent`, `video-producer-agent`, `social-publisher-agent`, `github-profile-agent`, `job-copilot-agent`, `ecosystem-curator-agent`
 
 ---

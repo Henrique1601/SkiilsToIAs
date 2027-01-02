@@ -568,7 +568,7 @@ def main():
     print("\n" + "=" * 80)
     print("✨ INSTALAÇÃO E ATUALIZAÇÃO CONCLUÍDAS COM SUCESSO!")
     print("================================================================================")
-    print("👉 Suas IAs (Antigravity, Claude, Cursor) já estão com skills, 26 agentes e MCPs ativos!")
+    print("👉 Suas IAs (Antigravity, Claude, Cursor) já estão com skills, 27 agentes e MCPs ativos!")
     print("👉 Chame 'global-master-agent' ou 'skills-orchestrator' para começar qualquer projeto.")
     print("=" * 80 + "\n")
 

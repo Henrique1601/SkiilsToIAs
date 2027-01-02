@@ -31,6 +31,7 @@ GOLDEN_AGENT_ROUTES: list[tuple[str, str]] = [
     ("rest api pix mercado pago fastapi nestjs", "backend-api-agent"),
     ("prospeccao b2b leads crm apollo proposta comercial", "sales-prospector-agent"),
     ("profiling memory leak p95 latency sentry benchmark", "performance-sre-agent"),
+    ("windows hardware cpu ram gpu wifi event viewer otimizacao pc", "pc-analysis-agent"),
 ]
 
 
