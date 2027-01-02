@@ -343,7 +343,14 @@ class TestBootstrapAndSyncAndMcp(unittest.TestCase):
             self.assertIn("top_heavy_items", dash)
 
     def test_eval_agents_routing(self) -> None:
-        metrics = eval_agents.evaluate_agents()
+        db_path = rag_search.DEFAULT_DB
+        if not db_path.is_file():
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp_db = Path(tmp) / "rag_index.db"
+                rag_index.index_sqlite(REPO_ROOT, tmp_db)
+                metrics = eval_agents.evaluate_agents(db_path=tmp_db)
+        else:
+            metrics = eval_agents.evaluate_agents(db_path=db_path)
         self.assertEqual(metrics["unrouted"], [])
         self.assertGreaterEqual(metrics["hit_rate"], 0.80)
 
