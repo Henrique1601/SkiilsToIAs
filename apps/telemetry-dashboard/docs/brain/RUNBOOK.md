@@ -1,5 +1,5 @@
 # Runbook — telemetry-dashboard
-_Atualizado em: 2026-12-29 22:17 UTC_
+_Atualizado em: 2027-01-02 03:42 UTC_
 
 ## Comandos detectados
 - `npm run dev` -> `vite`

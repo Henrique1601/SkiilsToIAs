@@ -1,5 +1,5 @@
 # Architecture Map — telemetry-dashboard
-_Atualizado em: 2026-12-29 22:17 UTC_
+_Atualizado em: 2027-01-02 03:42 UTC_
 
 - **Stack detectada:** react, vite, tailwindcss, typescript
 - **Pastas principais:** src
@@ -29,8 +29,13 @@ _Atualizado em: 2026-12-29 22:17 UTC_
 - `src/types.ts`
 - `src-tauri/build.rs`
 - `src-tauri/capabilities/default.json`
+- `src-tauri/gen/schemas/acl-manifests.json`
+- `src-tauri/gen/schemas/capabilities.json`
+- `src-tauri/gen/schemas/desktop-schema.json`
+- `src-tauri/gen/schemas/windows-schema.json`
 - `src-tauri/src/lib.rs`
 - `src-tauri/src/main.rs`
+- `src-tauri/target/.rustc_info.json`
 - `src-tauri/tauri.conf.json`
 - `tsconfig.json`
 - `vite.config.ts`

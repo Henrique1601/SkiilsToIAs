@@ -3,6 +3,14 @@ import type { DashboardPayload, DashboardSettings, DataMode } from "../types";
 
 export type StreamState = "sse" | "polling" | "error";
 
+const API_BASE =
+  typeof window !== "undefined" &&
+  (window.location.hostname === "tauri.localhost" ||
+    window.location.protocol === "tauri:" ||
+    "__TAURI_INTERNALS__" in window)
+    ? "http://127.0.0.1:8765"
+    : "";
+
 export function useTelemetry(mode: DataMode) {
   const [data, setData] = useState<DashboardPayload | null>(null);
   const [loading, setLoading] = useState(true);
@@ -11,7 +19,7 @@ export function useTelemetry(mode: DataMode) {
 
   const fetchSnapshot = useCallback(async () => {
     try {
-      const res = await fetch(`/api/dashboard?mode=${mode}`);
+      const res = await fetch(`${API_BASE}/api/dashboard?mode=${mode}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = (await res.json()) as DashboardPayload;
       setData(json);
@@ -38,7 +46,7 @@ export function useTelemetry(mode: DataMode) {
     };
 
     try {
-      es = new EventSource(`/api/stream?mode=${mode}`);
+      es = new EventSource(`${API_BASE}/api/stream?mode=${mode}`);
       es.onopen = () => {
         if (!closed) {
           setStreamState("sse");
@@ -77,7 +85,7 @@ export function useTelemetry(mode: DataMode) {
 
   const saveSettings = useCallback(
     async (partial: Partial<DashboardSettings>) => {
-      const res = await fetch("/api/settings", {
+      const res = await fetch(`${API_BASE}/api/settings`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(partial),
