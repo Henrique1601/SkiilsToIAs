@@ -48,9 +48,9 @@ Avalie os **27 agentes** frente ao escopo e acione apenas os aplicáveis (marcan
 
 ---
 
-## 🚀 3. FLUXO EM 5 FASES
+## 🚀 3. FLUXO EM 5 FASES (Automático em Todo Chat Novo)
 
-1. **Fase 1 — Portão 0 (`git-master-agent`):** sync remoto seguro + `scripts/sync_all.py` neste repo.
+1. **Fase 1 — Raio-X da Pasta & Portão 0 (`git-master-agent`):** se houver arquivos no workspace aberto, inspecione primeiro do que se trata o projeto e sua stack; se for repo Git, rode `git status` + `git fetch origin` (backup + `pull --ff-only` se `BEHIND > 0`) e `scripts/sync_all.py` quando estiver no `SkiilsToIAs`.
 2. **Fase 2 — Segundo Cérebro (`memory-architect-agent`):** `project_brain.py query` / `docs/brain/` / `ai-memory`.
 3. **Fase 3 — Planejamento (`planning-master-agent`):** `/grill-me`, `brainstorming` + `brandkit` (quando visual), `write-spec` e DAG.
 4. **Fase 4 — Execução (`skills-orchestrator`):** subagente único se acoplado ou `/swarm` se 2+ frentes independentes (ownership disjunto + `verifier`).

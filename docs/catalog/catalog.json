@@ -1,11 +1,11 @@
 {
-  "generated_at": "2027-01-02T03:40:28Z",
+  "generated_at": "2027-01-02T13:52:48Z",
   "counts": {
     "total": 708,
     "skills": 641,
     "agents": 27,
     "mcps": 40,
-    "estimated_tokens_total": 1700797
+    "estimated_tokens_total": 1700860
   },
   "categories": [
     {
@@ -5937,7 +5937,7 @@
       "description": "Agente Global Supremo e Comandante Central de Projetos. Ponto único de contato: conecta todos os 27 agentes em rede (Full-Mesh), diagnostica o que o projeto tem vs. o que precisa, aplica o Kit Universal Top 21 Skills & MCPs e orquestra o catálogo completo de 641+ skills e 40 servidores MCP.",
       "path": "custom-agents/global-master-agent.md",
       "install_hint": "custom-agents/global-master-agent.md",
-      "estimated_tokens": 1313
+      "estimated_tokens": 1376
     },
     {
       "name": "growth-marketing-agent",
