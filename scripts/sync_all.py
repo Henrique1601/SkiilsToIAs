@@ -173,11 +173,15 @@ def main() -> int:
     rules_src = REPO / "rules" / "global-ecosystem.md"
     rules_synced = 0
     if rules_src.is_file():
-        GEM_RULES.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(rules_src, GEM_RULES / rules_src.name)
         GEM_GLOBAL_MD.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(rules_src, GEM_GLOBAL_MD)
-        rules_synced = 2
+        dup_rule = GEM_RULES / rules_src.name
+        if dup_rule.is_file():
+            dup_rule.unlink()
+        dup_plugin_rule = Path.home() / ".gemini" / "config" / "plugins" / "skiilstoias" / "rules" / "AGENTS.md"
+        if dup_plugin_rule.is_file():
+            dup_plugin_rule.unlink()
+        rules_synced = 1
     unrouted = check_agent_routes()
     missing_mcps = check_mcps()
 
